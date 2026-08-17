@@ -27,20 +27,15 @@ navbar-links:
     - Testeo: "tags#testeo"
   Archivo: "tags"
 
-################
-# --- Logo --- #
-################
+# Wordmark (tipografía) en la esquina superior izquierda del navbar
+# Reemplaza el texto del título por la imagen
+title-img: /assets/img/boquetron-wordmark.png
 
-# Image to show in the navigation bar - works best with a square image
-# Remove this parameter if you don't want an image in the navbar
-avatar: "/assets/img/avatar-icon.png"
+# Icono del pez como avatar circular en el navbar
+avatar: "/assets/img/boquetron-icon.png"
 
 # By default, the image is cut into a circle. You can disable this behaviour by setting 'round-avatar: false'
 round-avatar: true
-
-# If you want to have an image logo in the top-left corner instead of having the title of the website,
-# then specify the following parameter
-#title-img: /path/to/image
 
 
 #####################################
@@ -148,8 +143,8 @@ footer-hover-col: "#0070F3"
 mobile-theme-col: "#1A1A2E"
 
 # For any extra visual customization, you can include additional CSS files in every page on your site. List any custom CSS files here
-#site-css:
-#  - "/assets/css/custom-styles.css"
+site-css:
+  - "/assets/css/boquetron-custom.css"
 
 # If you have common JavaScript files that should be included in every page, list them here
 #site-js:

@@ -1,0 +1,30 @@
+/* =========================================
+   Boquetron — Custom CSS overrides
+   ========================================= */
+
+/* Navbar wordmark (title-img) size
+   Default from beautifuljekyll.css: 2.5rem */
+.navbar-custom .navbar-brand-logo img,
+.navbar-custom.top-nav-short .navbar-brand-logo img,
+.navbar-custom.top-nav-short-permanent .navbar-brand-logo img {
+  height: 6rem;
+}
+
+/* Compress navbar vertical padding so the bar doesn't grow with the logo.
+   Default: 0.625rem top/bottom (normal) and 0.3125rem (scrolled/short) */
+.navbar-custom {
+  padding-top: 0.15rem;
+  padding-bottom: 0.15rem;
+}
+
+.navbar-custom.top-nav-short,
+.navbar-custom.top-nav-short-permanent {
+  padding-top: 0.15rem;
+  padding-bottom: 0.15rem;
+}
+
+/* Remove extra padding from the brand-logo wrapper itself */
+.navbar-custom .navbar-brand-logo {
+  padding-top: 0;
+  padding-bottom: 0;
+}
