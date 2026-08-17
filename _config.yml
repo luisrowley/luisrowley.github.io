@@ -1,8 +1,8 @@
 ###########################################################
-### Welcome to Beautiful Jekyll!
-### This config file is meant for settings that affect your entire website. When you first
-### set up your website you should go through all these settings and edit them, but after
-### the initial set up you won't need to come back to this file often.
+### Boquetron Blog — _config.yml
+### Blog de ingeniería electrónica: diseño, prototipado y testeo de dispositivos.
+### Edita este archivo para personalizar tu sitio. Después del setup inicial
+### no necesitarás tocarlo con frecuencia.
 ###########################################################
 
 ############################
@@ -10,21 +10,22 @@
 ############################
 
 # Name of website
-title: My website
+title: Boquetron
 
 # Your name to show in the footer
-author: Some Person
+author: Luis
 
 ###############################################
 # --- List of links in the navigation bar --- #
 ###############################################
 
 navbar-links:
-  About Me: "aboutme"
-  Resources:
-    - Beautiful Jekyll: "https://beautifuljekyll.com"
-    - Learn markdown: "https://www.markdowntutorial.com/"
-  Author's home: "https://deanattali.com"
+  Sobre mí: "aboutme"
+  Proyectos:
+    - Diseño PCB: "tags#pcb"
+    - Prototipado: "tags#prototipado"
+    - Testeo: "tags#testeo"
+  Archivo: "tags"
 
 ################
 # --- Logo --- #
@@ -50,28 +51,16 @@ round-avatar: true
 # You can change the order that they show up on the page by changing the order here.
 # Uncomment the links you want to show and add your information to each one.
 social-network-links:
-  email: "someone@example.com"
   rss: true  # remove this line if you don't want to show an RSS link at the bottom
-  facebook: deanattali
-  github: daattali
-  twitter: daattali
-  patreon: DeanAttali
-  youtube: "@daattali"
-  whatsapp: 15551212
+  github: luisrowley
+#  email: "tu@email.com"
+#  linkedin: yourname
+#  twitter: yourname
+#  youtube: "@yourhandle"
+#  instagram: yourname
 #  medium: yourname
-#  reddit: yourname or r/yoursubreddit
-#  linkedin: daattali
-#  xing: yourname
-#  stackoverflow: "3943160/daattali"
-#  snapchat: deanat78
-#  instagram: deanat78
-#  spotify: yourname
-#  telephone: +14159998888
-#  steam: deanat78
-#  twitch: yourname
-#  yelp: yourname
-#  telegram: yourname
-#  calendly: yourname
+#  reddit: yourname
+#  stackoverflow: "3943160/yourname"
 #  mastodon: instance.url/@username
 #  bluesky: yourname
 #  ORCID: your ORCID ID
@@ -86,7 +75,7 @@ social-network-links:
 
 # If you want your website to generate an RSS feed, provide a description
 # The URL for the feed will be https://<your_website>/feed.xml
-rss-description: This website is a virtual proof that I'm awesome
+rss-description: Boquetron — Blog de ingeniería electrónica. Diseño, prototipado y testeo de dispositivos nuevos.
 
 ###########################
 # --- General options --- #
@@ -102,13 +91,13 @@ share-links-active:
 
 # How to display the link to your website in the footer
 # Remove this if you don't want a link in the footer
-url-pretty: "MyWebsite.com"
+url-pretty: "boquetron.com"
 
 # Add the website title to the title of every page
 title-on-all-pages: true
 
 # Excerpt word length - Truncate the excerpt of each post on the feed page to the specified number of words
-excerpt_length: 50
+excerpt_length: 60
 
 # Whether or not to show an excerpt for every blog post in the feed page
 feed_show_excerpt: true
@@ -125,10 +114,10 @@ edit_page_button: true
 # Allow sub-menu items (second-level navigation menu items) to be longer than the top-level menu
 # If this setting is off, then long sub-menu words might get cut off
 # See https://github.com/daattali/beautiful-jekyll/issues/765 to understand the issue this setting can solve
-navbar-var-length: false
+navbar-var-length: true
 
 # The keywords to associate with your website, for SEO purposes
-#keywords: "my,list,of,keywords"
+keywords: "electronica,ingenieria,pcb,prototipado,testeo,hardware,embedded,microcontroladores"
 
 ######################################
 # --- Colours / background image --- #
@@ -136,17 +125,17 @@ navbar-var-length: false
 
 # Personalize the colours in your website. Colour values can be any valid CSS colour
 
-page-col: "#FFFFFF"
-text-col: "#404040"
-link-col: "#008AFF"
-hover-col: "#0085A1"
-navbar-col: "#EAEAEA"
-navbar-text-col: "#404040"
-navbar-border-col: "#DDDDDD"
-footer-col: "#EAEAEA"
-footer-text-col: "#777777"
-footer-link-col: "#404040"
-footer-hover-col: "#0085A1"
+page-col: "#F8F9FA"
+text-col: "#2D2D2D"
+link-col: "#0070F3"
+hover-col: "#0052CC"
+navbar-col: "#1A1A2E"
+navbar-text-col: "#E0E0E0"
+navbar-border-col: "#2A2A4A"
+footer-col: "#1A1A2E"
+footer-text-col: "#AAAAAA"
+footer-link-col: "#E0E0E0"
+footer-hover-col: "#0070F3"
 
 # Alternatively, the navbar, footer, and page background can be set to an image
 # instead of colour
@@ -156,7 +145,7 @@ footer-hover-col: "#0085A1"
 #page-img: "/assets/img/bgimage.png"
 
 # Suggest a colour for mobile browsers to use as the browser's theme. This is only supported by a few mobile browsers.
-#mobile-theme-col: "#0085A1"
+mobile-theme-col: "#1A1A2E"
 
 # For any extra visual customization, you can include additional CSS files in every page on your site. List any custom CSS files here
 #site-css:
@@ -250,7 +239,7 @@ footer-hover-col: "#0085A1"
 ################
 
 # Ruby Date Format to show dates of posts
-date_format: "%B %-d, %Y"
+date_format: "%-d %B %Y"
 
 # Facebook App ID
 #fb_app_id: ""
@@ -260,7 +249,7 @@ date_format: "%B %-d, %Y"
 #################################################################################
 
 # Output options (more information on Jekyll's site)
-timezone: "America/Toronto"
+timezone: "Europe/Madrid"
 markdown: kramdown
 highlighter: rouge
 permalink: /:year-:month-:day-:title/
