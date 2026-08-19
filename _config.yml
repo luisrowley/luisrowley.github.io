@@ -12,6 +12,10 @@
 # Name of website
 title: Boquetron
 
+# Website url
+url: "https://www.boquetron.com"
+baseurl: ""
+
 # Your name to show in the footer
 author: Luis De Benito
 
