@@ -13,26 +13,26 @@
 title: Boquetron
 
 # Your name to show in the footer
-author: Luis
+author: Luis De Benito
 
 ###############################################
 # --- List of links in the navigation bar --- #
 ###############################################
 
 navbar-links:
-  Sobre mí: "aboutme"
-  Proyectos:
-    - Diseño PCB: "tags#pcb"
-    - Prototipado: "tags#prototipado"
-    - Testeo: "tags#testeo"
-  Archivo: "tags"
+  Projects:
+    - Circuit Design: "tags#circuit-design"
+    - Prototyping: "tags#prototyping"
+    - Testing: "tags#testing"
+  Shop: "tags"
+  About me: "aboutme"
 
 # Wordmark (tipografía) en la esquina superior izquierda del navbar
 # Reemplaza el texto del título por la imagen
 title-img: /assets/img/boquetron-wordmark.png
 
 # Icono del pez como avatar circular en el navbar
-avatar: "/assets/img/boquetron-icon.png"
+avatar: "/assets/img/boquetron-transparent-logo.png"
 
 # By default, the image is cut into a circle. You can disable this behaviour by setting 'round-avatar: false'
 round-avatar: true

@@ -2,29 +2,68 @@
    Boquetron — Custom CSS overrides
    ========================================= */
 
-/* Navbar wordmark (title-img) size
-   Default from beautifuljekyll.css: 2.5rem */
+/* ── EXPERIMENTO: wordmark centrado + avatar en esquina izquierda ── */
+
+/* 1. Wordmark (title-img): centrado en el navbar */
 .navbar-custom .navbar-brand-logo img,
 .navbar-custom.top-nav-short .navbar-brand-logo img,
 .navbar-custom.top-nav-short-permanent .navbar-brand-logo img {
-  height: 6rem;
+   height: 7.3rem;
 }
 
-/* Compress navbar vertical padding so the bar doesn't grow with the logo.
-   Default: 0.625rem top/bottom (normal) and 0.3125rem (scrolled/short) */
-.navbar-custom {
-  padding-top: 0.15rem;
-  padding-bottom: 0.15rem;
+/* Centra el brand-logo dentro del navbar usando absolute positioning */
+.navbar-custom .navbar-brand-logo {
+   position: absolute;
+   left: 50%;
+   transform: translateX(-50%);
+   padding-top: 0;
+   padding-bottom: 0;
 }
 
+/* 2. Compress navbar padding so the bar stays slim */
+.navbar-custom,
 .navbar-custom.top-nav-short,
 .navbar-custom.top-nav-short-permanent {
-  padding-top: 0.15rem;
-  padding-bottom: 0.15rem;
+   padding-top: 1.2rem;
+   padding-bottom: 1.2rem;
 }
 
-/* Remove extra padding from the brand-logo wrapper itself */
-.navbar-custom .navbar-brand-logo {
-  padding-top: 0;
-  padding-bottom: 0;
+/* 3. Avatar: saca del flujo absoluto centrado y lo lleva a la izquierda
+   dentro del navbar (ya no sobresale por abajo) */
+.navbar-custom .avatar-container {
+   position: static;
+   /* anula el absolute del tema */
+   left: auto;
+   bottom: auto;
+   width: auto;
+   display: flex;
+   align-items: center;
+   order: -1;
+   /* lo pone antes del brand en el flex row */
+   margin-right: 0.75rem;
+}
+
+/* Cancela también los overrides de pantalla grande */
+.navbar-custom.top-nav-regular .avatar-container {
+   width: auto;
+   bottom: auto;
+}
+
+/* Tamaño del icono dentro del navbar */
+.navbar-custom .avatar-container .avatar-img-border {
+   width: 3rem;
+   margin-left: 0;
+   /* anula el -50% del tema */
+}
+
+.navbar-custom .avatar-container .avatar-img {
+   width: 3rem;
+   height: 3rem;
+   object-fit: cover;
+}
+
+/* Evita que desaparezca al hacer scroll (top-nav-short lo ocultaba) */
+.navbar-custom.top-nav-short .avatar-container {
+   opacity: 1;
+   visibility: visible;
 }
