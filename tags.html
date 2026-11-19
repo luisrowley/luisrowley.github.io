@@ -1,9 +1,11 @@
 ---
 layout: page
 title: 'Tag Index'
+title_es: 'Índice de Etiquetas'
 ---
 
 {% assign date_format = site.date_format | default: "%B %-d, %Y" %}
+{% assign months_es = "enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre" | split: "," %}
 
 {%- capture site_tags -%}
     {%- for tag in site.tags -%}
@@ -13,21 +15,52 @@ title: 'Tag Index'
 {%- assign tags_list = site_tags | split:',' | sort -%}
 
 {%- for tag in tags_list -%}
-    <a href="#{{- tag -}}" class="btn btn-primary tag-btn"><i class="fas fa-tag" aria-hidden="true"></i>&nbsp;{{- tag -}}&nbsp;({{site.tags[tag].size}})</a>
+    {%- assign tag_es = tag -%}
+    {%- for post in site.tags[tag] -%}
+        {%- for ptag in post.tags -%}
+            {%- if ptag == tag and post.tags_es[forloop.index0] -%}
+                {%- assign tag_es = post.tags_es[forloop.index0] -%}
+                {%- break -%}
+            {%- endif -%}
+        {%- endfor -%}
+    {%- endfor -%}
+    <a href="#{{- tag -}}" class="btn btn-primary tag-btn">
+        <i class="fas fa-tag" aria-hidden="true"></i>&nbsp;<span class="lang-en">{{- tag -}}</span><span class="lang-es">{{- tag_es -}}</span>&nbsp;({{site.tags[tag].size}})
+    </a>
 {%- endfor -%}
 
 <div id="full-tags-list">
 {%- for tag in tags_list -%}
+    {%- assign tag_es = tag -%}
+    {%- for post in site.tags[tag] -%}
+        {%- for ptag in post.tags -%}
+            {%- if ptag == tag and post.tags_es[forloop.index0] -%}
+                {%- assign tag_es = post.tags_es[forloop.index0] -%}
+                {%- break -%}
+            {%- endif -%}
+        {%- endfor -%}
+    {%- endfor -%}
     <h2 id="{{- tag -}}" class="linked-section">
         <i class="fas fa-tag" aria-hidden="true"></i>
-        &nbsp;{{- tag -}}&nbsp;({{site.tags[tag].size}})
+        &nbsp;<span class="lang-en">{{- tag -}}</span><span class="lang-es">{{- tag_es -}}</span>&nbsp;({{site.tags[tag].size}})
     </h2>
     <div class="post-list">
         {%- for post in site.tags[tag] -%}
+            {%- assign month_idx = post.date | date: "%-m" | minus: 1 -%}
             <div class="tag-entry">
-                <a href="{{ post.url | relative_url }}">{{- post.title | strip_html -}}</a>
+                <a href="{{ post.url | relative_url }}">
+                    {%- if post.title_es -%}
+                        <span class="lang-en">{{- post.title | strip_html -}}</span>
+                        <span class="lang-es">{{- post.title_es | strip_html -}}</span>
+                    {%- else -%}
+                        {{- post.title | strip_html -}}
+                    {%- endif -%}
+                </a>
                 <div class="entry-date">
-                    <time datetime="{{- post.date | date_to_xmlschema -}}">{{- post.date | date: date_format -}}</time>
+                    <time datetime="{{- post.date | date_to_xmlschema -}}">
+                        <span class="lang-en">{{- post.date | date: date_format -}}</span>
+                        <span class="lang-es">{{- post.date | date: "%-d" }} de {{ months_es[month_idx] }} de {{ post.date | date: "%Y" -}}</span>
+                    </time>
                 </div>
             </div>
         {%- endfor -%}

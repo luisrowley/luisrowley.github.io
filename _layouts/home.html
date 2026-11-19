@@ -37,21 +37,36 @@ layout: page
       {% endif %}
 
       <a href="{{ post.url | absolute_url }}">
-        <h2 class="post-title">{{ post.title | strip_html }}</h2>
+        <h2 class="post-title">
+          {% if post.title_es %}
+            <span class="lang-en">{{ post.title | strip_html }}</span>
+            <span class="lang-es">{{ post.title_es | strip_html }}</span>
+          {% else %}
+            {{ post.title | strip_html }}
+          {% endif %}
+        </h2>
 
         {% if post.subtitle %}
           <h3 class="post-subtitle">
-          {{ post.subtitle | strip_html }}
+            {% if post.subtitle_es %}
+              <span class="lang-en">{{ post.subtitle | strip_html }}</span>
+              <span class="lang-es">{{ post.subtitle_es | strip_html }}</span>
+            {% else %}
+              {{ post.subtitle | strip_html }}
+            {% endif %}
           </h3>
         {% endif %}
       </a>
 
       {% if post.author %}
-        <span>By <strong>{{ post.author | strip_html }}</strong></span>
+        <span><span class="lang-en">By</span><span class="lang-es">Por</span> <strong>{{ post.author | strip_html }}</strong></span>
       {% endif %}
+      {% assign months_es = "enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre" | split: "," %}
+      {% assign month_idx = post.date | date: "%-m" | minus: 1 %}
       <p class="post-meta">
         {% assign date_format = site.date_format | default: "%B %-d, %Y" %}
-        Posted on {{ post.date | date: date_format }}
+        <span class="lang-en">Posted on {{ post.date | date: date_format }}</span>
+        <span class="lang-es">Publicado el {{ post.date | date: "%-d" }} de {{ months_es[month_idx] }} de {{ post.date | date: "%Y" }}</span>
       </p>
 
       {% if thumbnail != "" %}
@@ -73,22 +88,37 @@ layout: page
 
       <div class="post-entry">
         {% assign excerpt_length = site.excerpt_length | default: 50 %}
-        {{ post.excerpt | strip_html | truncatewords: excerpt_length }}
+        {% if post.content contains '<div class="lang-es"' %}
+          {% assign en_raw = post.content | split: '<div class="lang-es"' | first %}
+          {% assign es_raw = post.content | split: '<div class="lang-es"' | last | prepend: '<div' | split: '<div class="lang-en"' | first %}
+          <span class="lang-en">{{ post.excerpt_en | default: en_raw | strip_html | truncatewords: excerpt_length }}</span>
+          <span class="lang-es">{{ post.excerpt_es | default: es_raw | strip_html | truncatewords: excerpt_length }}</span>
+        {% else %}
+          {{ post.excerpt | strip_html | truncatewords: excerpt_length }}
+        {% endif %}
         {% assign excerpt_word_count = post.excerpt | number_of_words %}
         {% if post.content != post.excerpt or excerpt_word_count > excerpt_length %}
-          <a href="{{ post.url | absolute_url }}" class="post-read-more">[Read&nbsp;More]</a>
+          <a href="{{ post.url | absolute_url }}" class="post-read-more">
+            <span class="lang-en">[Read&nbsp;More]</span>
+            <span class="lang-es">[Leer&nbsp;más]</span>
+          </a>
         {% endif %}
       </div>
       {% endunless %}
 
       {% if site.feed_show_tags != false and post.tags.size > 0 %}
       <div class="blog-tags">
-        <span>Tags:</span>
+        <span class="lang-en">Tags:</span>
+        <span class="lang-es">Etiquetas:</span>
         <!-- role="list" needed so that `list-style: none` in Safari doesn't remove the list semantics -->
         <ul class="d-inline list-inline" role="list">
           {% for tag in post.tags %}
+          {% assign tag_es = post.tags_es[forloop.index0] | default: tag %}
           <li class="list-inline-item">
-            <a href="{{ '/tags' | absolute_url }}#{{- tag -}}">{{- tag -}}</a>
+            <a href="{{ '/tags' | absolute_url }}#{{- tag -}}">
+              <span class="lang-en">{{- tag -}}</span>
+              <span class="lang-es">{{- tag_es -}}</span>
+            </a>
           </li>
           {% endfor %}
         </ul>
@@ -106,14 +136,20 @@ layout: page
   <li class="page-item previous">
     <a class="page-link" href="{{ paginator.previous_page_path | absolute_url }}">
       <i class="fas fa-arrow-left" alt="Newer Posts"></i>
-      <span class="d-none d-sm-inline-block">Newer Posts</span>
+      <span class="d-none d-sm-inline-block">
+        <span class="lang-en">Newer Posts</span>
+        <span class="lang-es">Entradas más recientes</span>
+      </span>
     </a>
   </li>
   {% endif %}
   {% if paginator.next_page %}
   <li class="page-item next">
     <a class="page-link" href="{{ paginator.next_page_path | absolute_url }}">
-      <span class="d-none d-sm-inline-block">Older Posts</span>
+      <span class="d-none d-sm-inline-block">
+        <span class="lang-en">Older Posts</span>
+        <span class="lang-es">Entradas anteriores</span>
+      </span>
       <i class="fas fa-arrow-right" alt="Older Posts"></i>
     </a>
   </li>

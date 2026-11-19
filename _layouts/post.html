@@ -40,14 +40,24 @@ layout: base
       {% endif %}
 
       <div class="blog-post">
+        {% if page.thumbnail-img and page.cover-img == nil and page.hide-post-thumbnail != true %}
+          <figure class="post-figure post-hero-figure">
+            <img src="{{ page.thumbnail-img | relative_url }}" alt="{{ page.title | strip_html | xml_escape }}">
+          </figure>
+        {% endif %}
         {{ content }}
       </div>
 
       {% if page.tags.size > 0 %}
         <div class="blog-tags">
-          <span>Tags:</span>
+          <span class="lang-en">Tags:</span>
+          <span class="lang-es">Etiquetas:</span>
           {% for tag in page.tags %}
-            <a href="{{ '/tags' | relative_url }}#{{- tag -}}">{{- tag -}}</a>
+            {% assign tag_es = page.tags_es[forloop.index0] | default: tag %}
+            <a href="{{ '/tags' | relative_url }}#{{- tag -}}">
+              <span class="lang-en">{{- tag -}}</span>
+              <span class="lang-es">{{- tag_es -}}</span>
+            </a>
           {% endfor %}
         </div>
       {% endif %}
@@ -69,14 +79,20 @@ layout: base
         <li class="page-item previous">
           <a class="page-link" href="{{ page.previous.url | relative_url }}" data-toggle="tooltip" data-placement="top" title="{{page.previous.title | strip_html | xml_escape}}">
             <i class="fas fa-arrow-left" alt="Previous Post"></i>
-            <span class="d-none d-sm-inline-block">Previous Post</span>
+            <span class="d-none d-sm-inline-block">
+              <span class="lang-en">Previous Post</span>
+              <span class="lang-es">Entrada anterior</span>
+            </span>
           </a>
         </li>
         {% endif %}
         {% if page.next.url %}
         <li class="page-item next">
           <a class="page-link" href="{{ page.next.url | relative_url }}" data-toggle="tooltip" data-placement="top" title="{{page.next.title | strip_html | xml_escape}}">
-            <span class="d-none d-sm-inline-block">Next Post</span>
+            <span class="d-none d-sm-inline-block">
+              <span class="lang-en">Next Post</span>
+              <span class="lang-es">Siguiente entrada</span>
+            </span>
             <i class="fas fa-arrow-right" alt="Next Post"></i>
           </a>
         </li>

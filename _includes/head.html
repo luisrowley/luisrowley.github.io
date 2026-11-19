@@ -20,6 +20,26 @@
     {%- endif -%}
   {% endcapture %}
 
+  {% capture pagetitle_es %}
+    {%- if page.title_es -%}
+      {{ page.title_es | strip_html | xml_escape }}
+    {%- elsif page.share-title -%}
+      {{ page.share-title | strip_html | xml_escape }}
+    {%- elsif page.title -%}
+      {{ page.title | strip_html | xml_escape }}
+    {%- else -%}
+      {{ site.title | strip_html | xml_escape }}
+    {%- endif -%}
+  {% endcapture %}
+
+  {% capture title_es %}
+    {%- if site.title and site.title-on-all-pages and (site.title != pagetitle_es) -%}
+      {{ pagetitle_es }} | {{ site.title }}
+    {%- else -%}
+      {{ pagetitle_es }}
+    {%- endif -%}
+  {% endcapture %}
+
   {% capture description %}
     {%- if page.share-description -%}
       {{ page.share-description | strip_html | xml_escape }}
@@ -31,7 +51,27 @@
     {%- endif -%}
   {% endcapture %}
 
-  <title>{{ title }}</title>
+  <title data-title-en="{{ title | strip }}" data-title-es="{{ title_es | strip }}">{{ title }}</title>
+
+  <script>
+    (function() {
+      var params = new URLSearchParams(window.location.search);
+      var urlLang = params.get('lang');
+      var savedLang = null;
+      try { savedLang = localStorage.getItem('boquetron-lang'); } catch (e) {}
+      var lang = (urlLang === 'es' || urlLang === 'en') ? urlLang : (savedLang === 'es' ? 'es' : 'en');
+      if (urlLang === 'es' || urlLang === 'en') {
+        try { localStorage.setItem('boquetron-lang', lang); } catch (e) {}
+      }
+      document.documentElement.setAttribute('data-lang', lang);
+      document.documentElement.setAttribute('lang', lang);
+      var titleEl = document.querySelector('title');
+      if (titleEl) {
+        var localizedTitle = titleEl.getAttribute('data-title-' + lang);
+        if (localizedTitle) document.title = localizedTitle;
+      }
+    })();
+  </script>
 
   {% capture author %}
     {%- if page.author -%}

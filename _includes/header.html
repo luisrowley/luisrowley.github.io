@@ -23,30 +23,69 @@
     <div class="row">
       <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
         <div class="{{ include.type }}-heading">
-          <h1>{% if page.title %}{{ page.title | strip_html }}{% else %}<br/>{% endif %}</h1>
+          <h1>
+            {% if page.title %}
+              {% if page.title_es %}
+                <span class="lang-en">{{ page.title | strip_html }}</span>
+                <span class="lang-es">{{ page.title_es | strip_html }}</span>
+              {% else %}
+                {{ page.title | strip_html }}
+              {% endif %}
+            {% else %}
+              <br/>
+            {% endif %}
+          </h1>
           {% if page.subtitle %}
             {% if include.type == "page" %}
               <hr class="small">
-              <span class="{{ include.type }}-subheading">{{ page.subtitle | strip_html }}</span>
+              <span class="{{ include.type }}-subheading">
+                {% if page.subtitle_es %}
+                  <span class="lang-en">{{ page.subtitle | strip_html }}</span>
+                  <span class="lang-es">{{ page.subtitle_es | strip_html }}</span>
+                {% else %}
+                  {{ page.subtitle | strip_html }}
+                {% endif %}
+              </span>
             {% else %}
-              <h2 class="{{ include.type }}-subheading">{{ page.subtitle | strip_html }}</h2>
+              <h2 class="{{ include.type }}-subheading">
+                {% if page.subtitle_es %}
+                  <span class="lang-en">{{ page.subtitle | strip_html }}</span>
+                  <span class="lang-es">{{ page.subtitle_es | strip_html }}</span>
+                {% else %}
+                  {{ page.subtitle | strip_html }}
+                {% endif %}
+              </h2>
             {% endif %}
           {% endif %}
           
           {% if include.type == "post" %} 
+            {% assign months_es = "enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre" | split: "," %}
+            {% assign month_idx = page.date | date: "%-m" | minus: 1 %}
             {% if page.author %}
-              By <strong>{{ page.author | strip_html }}</strong><br>
+              <span class="lang-en">By</span><span class="lang-es">Por</span> <strong>{{ page.author | strip_html }}</strong><br>
             {% endif%}
-            <span class="post-meta">Posted on {{ page.date | date: date_format }}</span>
+            <span class="post-meta">
+              <span class="lang-en">Posted on {{ page.date | date: date_format }}</span>
+              <span class="lang-es">Publicado el {{ page.date | date: "%-d" }} de {{ months_es[month_idx] }} de {{ page.date | date: "%Y" }}</span>
+            </span>
             {% if page.last-updated %}
+              {% assign upd_month_idx = page.last-updated | date: "%-m" | minus: 1 %}
               <span class="post-meta">
                 <span class="d-none d-md-inline middot">&middot;</span>
-                Last updated {{ page.last-updated | date: date_format }}
+                <span class="lang-en">Last updated {{ page.last-updated | date: date_format }}</span>
+                <span class="lang-es">Última actualización {{ page.last-updated | date: "%-d" }} de {{ months_es[upd_month_idx] }} de {{ page.last-updated | date: "%Y" }}</span>
               </span>
             {% endif %}
             {% if page.readtime %}
               {% include readtime.html %}
             {% endif %}
+            <div class="post-lang-bar">
+              <div class="lang-switch lang-switch-post" role="group" aria-label="Post language selector">
+                <i class="fas fa-globe lang-switch-icon" aria-hidden="true"></i>
+                <button type="button" class="lang-toggle-btn" data-set-lang="en">English</button>
+                <button type="button" class="lang-toggle-btn" data-set-lang="es">Español</button>
+              </div>
+            </div>
           {% endif %}
         </div>
       </div>

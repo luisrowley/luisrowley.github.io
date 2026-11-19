@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 700" width="1080" height="700" role="img" aria-labelledby="t d">
+  <title id="t">Esquemático del generador PWM analógico con NE555 y MOSFET IRFZ44N</title>
+  <desc id="d">Representación del netlist boquetron_pwm.cir: NE555 en modo astable con red de carga y descarga por diodos 1N4148 y potenciómetro dividido en R_potA y R_potB, etapa de potencia con MOSFET IRFZ44N en lado bajo, resistencia de carga de 100 ohmios y diodo de rueda libre D3.</desc>
+
+  <defs>
+    <style>
+      .bg      { fill: #F8F9FA; }
+      .wire    { stroke: #1A1A2E; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .part    { stroke: #0052CC; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .partfill{ stroke: #0052CC; stroke-width: 2.2; fill: #DCE9FF; stroke-linejoin: round; }
+      .ic      { stroke: #1A1A2E; stroke-width: 2.4; fill: #E8F0FE; }
+      .dot     { fill: #1A1A2E; }
+      .ref     { font: 700 16px 'SFMono-Regular', Menlo, Consolas, monospace; fill: #1A1A2E; }
+      .val     { font: 500 13.5px 'SFMono-Regular', Menlo, Consolas, monospace; fill: #4A4A68; }
+      .net     { font: 700 14px 'SFMono-Regular', Menlo, Consolas, monospace; fill: #0070F3; }
+      .pin     { font: 600 12.5px 'SFMono-Regular', Menlo, Consolas, monospace; fill: #2D2D2D; }
+      .title   { font: 700 21px 'Helvetica Neue', Arial, sans-serif; fill: #1A1A2E; }
+      .sub     { font: 400 13px 'Helvetica Neue', Arial, sans-serif; fill: #6B6B80; }
+    </style>
+
+    <!-- Resistencia vertical, longitud 50, centrada en (0,0) -->
+    <g id="res">
+      <polyline class="part" points="0,-25 0,-18 7,-14 -7,-7 7,0 -7,7 7,14 0,18 0,25"/>
+    </g>
+    <!-- Diodo vertical, ánodo arriba / cátodo abajo, longitud 50 -->
+    <g id="dio">
+      <line class="part" x1="0" y1="-25" x2="0" y2="-10"/>
+      <polygon class="partfill" points="-9,-10 9,-10 0,8"/>
+      <line class="part" x1="-10" y1="8" x2="10" y2="8"/>
+      <line class="part" x1="0" y1="8" x2="0" y2="25"/>
+    </g>
+    <!-- Condensador vertical, longitud 24 -->
+    <g id="cap">
+      <line class="part" x1="0" y1="-12" x2="0" y2="-4"/>
+      <line class="part" x1="-11" y1="-4" x2="11" y2="-4"/>
+      <line class="part" x1="-11" y1="4" x2="11" y2="4"/>
+      <line class="part" x1="0" y1="4" x2="0" y2="12"/>
+    </g>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1080" height="700" rx="14"/>
+
+  <!-- Cabecera -->
+  <text class="title" x="30" y="30">Boquetron Lab · Proyecto 01 — Generador PWM analógico NE555 + MOSFET</text>
+
+  <!-- ===================== RAÍLES ===================== -->
+  <!-- Riel VCC -->
+  <polyline class="wire" points="40,70 990,70"/>
+  <text class="net" x="300" y="62">VCC</text>
+  <!-- Riel GND -->
+  <polyline class="wire" points="40,640 890,640"/>
+  <g class="wire">
+    <line x1="40" y1="640" x2="40" y2="652"/>
+    <line x1="28" y1="652" x2="52" y2="652"/>
+    <line x1="32" y1="659" x2="48" y2="659"/>
+    <line x1="37" y1="666" x2="43" y2="666"/>
+  </g>
+  <text class="net" x="60" y="660">0 (GND)</text>
+
+  <!-- ===================== V1 ===================== -->
+  <line class="wire" x1="40" y1="70" x2="40" y2="357"/>
+  <line class="wire" x1="40" y1="393" x2="40" y2="640"/>
+  <circle class="partfill" cx="40" cy="375" r="18"/>
+  <text class="ref" x="35" y="371" font-size="13">+</text>
+  <text class="ref" x="36" y="388">−</text>
+  <text class="ref" x="66" y="372">V1</text>
+  <text class="val" x="66" y="390">12 V</text>
+
+  <!-- ===================== R1 ===================== -->
+  <line class="wire" x1="250" y1="70" x2="250" y2="110"/>
+  <use href="#res" x="250" y="135"/>
+  <line class="wire" x1="250" y1="160" x2="250" y2="250"/>
+  <text class="ref" x="266" y="130">R1</text>
+  <text class="val" x="266" y="146">1k</text>
+  <circle class="dot" cx="250" cy="70" r="4"/>
+
+  <!-- Nodo DIS -->
+  <circle class="dot" cx="250" cy="250" r="4.5"/>
+  <text class="net" x="322" y="242">DIS</text>
+  <line class="wire" x1="250" y1="250" x2="430" y2="250"/>
+
+  <!-- ===================== RED DE DIODOS Y POTENCIÓMETRO ===================== -->
+  <!-- Cadena vertical x=250: D1 -> R_potA -> TIMING -> R_potB -> R2 -> D2 -->
+  <line class="wire" x1="250" y1="250" x2="250" y2="270"/>
+  <use href="#dio" x="250" y="295"/>
+  <line class="wire" x1="250" y1="320" x2="250" y2="332"/>
+  <use href="#res" x="250" y="357"/>
+  <line class="wire" x1="250" y1="382" x2="250" y2="412"/>
+  <use href="#res" x="250" y="437"/>
+  <line class="wire" x1="250" y1="462" x2="250" y2="474"/>
+  <use href="#res" x="250" y="499"/>
+  <line class="wire" x1="250" y1="524" x2="250" y2="536"/>
+  <use href="#dio" x="250" y="561"/>
+  <line class="wire" x1="250" y1="586" x2="250" y2="596"/>
+  <!-- Retorno de D2 (cátodo) hacia el nodo DIS -->
+  <polyline class="wire" points="250,596 110,596 110,250 250,250"/>
+
+  <!-- Etiquetas de la cadena (a la derecha de la rama vertical) -->
+  <text class="ref" x="268" y="288">D1</text>
+  <text class="val" x="268" y="305">1N4148</text>
+  <text class="ref" x="268" y="346">R_potA</text>
+  <text class="val" x="268" y="363">{alpha*10k+1}</text>
+  <text class="ref" x="268" y="428">R_potB</text>
+  <text class="val" x="268" y="445" style="font-size:11px">{(1-alpha)*10k+1}</text>
+  <text class="ref" x="268" y="492">R2</text>
+  <text class="val" x="268" y="509">1k</text>
+  <text class="ref" x="268" y="554">D2</text>
+  <text class="val" x="268" y="571">1N4148</text>
+
+  <!-- Nodo TIMING -->
+  <circle class="dot" cx="250" cy="397" r="4.5"/>
+  <line class="wire" x1="250" y1="397" x2="390" y2="397"/>
+  <circle class="dot" cx="390" cy="397" r="4.5"/>
+  <text class="net" x="296" y="389">TIMING</text>
+
+  <!-- Bus THRES/TRIG -> C1 -->
+  <line class="wire" x1="390" y1="320" x2="390" y2="500"/>
+  <line class="wire" x1="390" y1="320" x2="430" y2="320"/>
+  <line class="wire" x1="390" y1="370" x2="430" y2="370"/>
+  <circle class="dot" cx="390" cy="370" r="4.5"/>
+  <use href="#cap" x="390" y="512"/>
+  <line class="wire" x1="390" y1="524" x2="390" y2="640"/>
+  <circle class="dot" cx="390" cy="640" r="4.5"/>
+  <text class="ref" x="374" y="508" text-anchor="end">C1</text>
+  <text class="val" x="374" y="525" text-anchor="end">100n</text>
+
+  <!-- ===================== NE555 ===================== -->
+  <rect class="ic" x="430" y="200" width="140" height="220" rx="6"/>
+  <text class="ref" x="500" y="262" text-anchor="middle">XU1</text>
+  <text class="val" x="500" y="278" text-anchor="middle">NE555</text>
+  <!-- Pines izquierda -->
+  <text class="pin" x="438" y="254">7 DIS</text>
+  <text class="pin" x="438" y="324">6 THRES</text>
+  <text class="pin" x="438" y="374">2 TRIG</text>
+  <!-- Pin derecha -->
+  <line class="wire" x1="570" y1="320" x2="650" y2="320"/>
+  <text class="pin" x="562" y="324" text-anchor="end">3 OUT</text>
+  <!-- Pines superiores: VCC (8) y RST (4) -->
+  <line class="wire" x1="470" y1="70" x2="470" y2="200"/>
+  <line class="wire" x1="530" y1="70" x2="530" y2="200"/>
+  <circle class="dot" cx="470" cy="70" r="4"/>
+  <circle class="dot" cx="530" cy="70" r="4"/>
+  <text class="pin" x="470" y="218" text-anchor="middle">8 VCC</text>
+  <text class="pin" x="530" y="218" text-anchor="middle">4 RST</text>
+  <!-- Pines inferiores: GND (1) y CTRL (5) -->
+  <line class="wire" x1="470" y1="420" x2="470" y2="640"/>
+  <circle class="dot" cx="470" cy="640" r="4"/>
+  <text class="pin" x="470" y="408" text-anchor="middle">1 GND</text>
+  <text class="pin" x="530" y="408" text-anchor="middle">5 CTRL</text>
+  <line class="wire" x1="530" y1="420" x2="530" y2="500"/>
+  <use href="#cap" x="530" y="512"/>
+  <line class="wire" x1="530" y1="524" x2="530" y2="640"/>
+  <circle class="dot" cx="530" cy="640" r="4"/>
+  <text class="net" x="540" y="452">CTRL</text>
+  <text class="ref" x="548" y="508">C2</text>
+  <text class="val" x="548" y="524">10n</text>
+
+  <!-- ===================== ETAPA DE POTENCIA ===================== -->
+  <!-- R3 (gate stopper), horizontal -->
+  <line class="wire" x1="650" y1="320" x2="665" y2="320"/>
+  <use href="#res" transform="translate(690 320) rotate(90)"/>
+  <line class="wire" x1="715" y1="320" x2="780" y2="320"/>
+  <text class="net" x="590" y="312">OUT_555</text>
+  <text class="ref" x="676" y="302">R3</text>
+  <text class="val" x="702" y="302">100</text>
+
+  <!-- Nodo GATE + R4 pull-down -->
+  <line class="wire" x1="780" y1="320" x2="780" y2="640"/>
+  <circle class="dot" cx="780" cy="350" r="4.5"/>
+  <circle class="dot" cx="780" cy="640" r="4.5"/>
+  <use href="#res" x="780" y="520"/>
+  <text class="net" x="788" y="313">GATE</text>
+  <text class="ref" x="796" y="516">R4</text>
+  <text class="val" x="796" y="532">10k</text>
+
+  <!-- MOSFET IRFZ44N (canal N, lado bajo) -->
+  <line class="wire" x1="780" y1="350" x2="840" y2="350"/>
+  <line class="part" x1="840" y1="320" x2="840" y2="380"/>
+  <line class="part" x1="852" y1="316" x2="852" y2="328"/>
+  <line class="part" x1="852" y1="340" x2="852" y2="360"/>
+  <line class="part" x1="852" y1="372" x2="852" y2="384"/>
+  <!-- Drenador -->
+  <polyline class="part" points="852,322 900,322"/>
+  <!-- Fuente -->
+  <polyline class="part" points="852,378 900,378"/>
+  <!-- Terminal de sustrato (unido a la fuente) con flecha de canal N -->
+  <line class="part" x1="852" y1="350" x2="900" y2="350"/>
+  <polygon class="part" fill="#0052CC" points="866,350 858,345 858,355"/>
+  <text class="ref" x="914" y="352">M1</text>
+  <text class="val" x="914" y="369">IRFZ44N</text>
+  <!-- Cableado drenador -->
+  <polyline class="wire" points="900,322 900,250"/>
+  <!-- Cableado fuente -->
+  <polyline class="wire" points="900,350 900,640"/>
+  <line class="wire" x1="900" y1="350" x2="900" y2="378"/>
+  <circle class="dot" cx="900" cy="640" r="4.5"/>
+  <polyline class="wire" points="890,640 900,640"/>
+
+  <!-- ===================== CARGA Y FLYBACK ===================== -->
+  <!-- R_LOAD -->
+  <line class="wire" x1="900" y1="70" x2="900" y2="115"/>
+  <use href="#res" x="900" y="140"/>
+  <line class="wire" x1="900" y1="165" x2="900" y2="250"/>
+  <circle class="dot" cx="900" cy="70" r="4"/>
+  <text class="ref" x="916" y="136">R_LOAD</text>
+  <text class="val" x="916" y="152">100</text>
+  <!-- Nodo DRAIN -->
+  <circle class="dot" cx="900" cy="250" r="4.5"/>
+  <text class="net" x="838" y="242">DRAIN</text>
+  <line class="wire" x1="900" y1="250" x2="990" y2="250"/>
+  <!-- D3 (cátodo hacia VCC) -->
+  <line class="wire" x1="990" y1="250" x2="990" y2="165"/>
+  <use href="#dio" transform="translate(990 140) rotate(180)"/>
+  <line class="wire" x1="990" y1="115" x2="990" y2="70"/>
+    <text class="ref" x="1006" y="136">D3</text>
+  <text class="val" x="1006" y="152">1N4148</text>
+
+  <!-- Pie de figura -->
+  <text class="sub" x="30" y="50">Netlist: boquetron_pwm.cir · α = 0.05 / 0.50 / 0.95</text>
+  <text class="sub" x="1050" y="690" text-anchor="end">Se omiten C3 y C4 (desacoplos de la protoboard); no forman parte de la simulación.</text>
+</svg>

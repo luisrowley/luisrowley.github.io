@@ -1,0 +1,41 @@
+* Boquetron Lab - Proyecto 01: Generador PWM Analogico NE555 + MOSFET
+* Parametro alpha controla la posicion del potenciometro (0.05, 0.50, 0.95)
+.param alpha=0.5
+.step param alpha list 0.05 0.5 0.95
+
+* Fuente de alimentacion principal (12V DC)
+V1 VCC 0 12
+
+* Temporizador NE555 (Orden de pines estandar en LTspice: 1=GND, 2=TRIG, 3=OUT, 4=RST, 5=CTRL, 6=THRES, 7=DIS, 8=VCC)
+XU1 0 TIMING OUT_555 VCC CTRL TIMING DIS VCC NE555
+
+* Red de temporizacion RC con direccionamiento por diodos
+R1 VCC DIS 1k
+D1 DIS N_POTA 1N4148
+R_potA N_POTA TIMING {alpha*10k + 1}
+R_potB TIMING N_POTB {(1-alpha)*10k + 1}
+R2 N_POTB N_D2 1k
+D2 N_D2 DIS 1N4148
+
+* Condensadores de temporizacion y desacoplo de referencia
+C1 TIMING 0 100n ic=0
+C2 CTRL 0 10n
+
+* Etapa de potencia MOSFET Canal-N (Low-Side) + Carga resistiva
+R3 OUT_555 GATE 100
+R4 GATE 0 10k
+M1 DRAIN GATE 0 0 IRFZ44N
+R_LOAD VCC DRAIN 100
+D3 DRAIN VCC 1N4148
+
+* Simulacion transitoria durante 5ms (guardando datos a partir de 1ms para estabilizar)
+.tran 0 5m 1m uic
+
+* Mediciones automaticas en el SPICE Error Log (Ctrl+L en LTspice)
+.meas tran t_high TRIG V(OUT_555)=6 RISE=2 TARG V(OUT_555)=6 FALL=2
+.meas tran t_period TRIG V(OUT_555)=6 RISE=2 TARG V(OUT_555)=6 RISE=3
+.meas tran freq PARAM 1/t_period
+.meas tran duty_cycle PARAM (t_high/t_period)*100
+
+.backanno
+.end
