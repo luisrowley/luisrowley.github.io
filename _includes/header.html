@@ -26,10 +26,10 @@
           <h1>
             {% if page.title %}
               {% if page.title_es %}
-                <span class="lang-en">{{ page.title | strip_html }}</span>
-                <span class="lang-es">{{ page.title_es | strip_html }}</span>
+                <span class="lang-en">{{ page.title | strip_html | newline_to_br }}</span>
+                <span class="lang-es">{{ page.title_es | strip_html | newline_to_br }}</span>
               {% else %}
-                {{ page.title | strip_html }}
+                {{ page.title | strip_html | newline_to_br }}
               {% endif %}
             {% else %}
               <br/>

@@ -39,10 +39,10 @@ layout: page
       <a href="{{ post.url | absolute_url }}">
         <h2 class="post-title">
           {% if post.title_es %}
-            <span class="lang-en">{{ post.title | strip_html }}</span>
-            <span class="lang-es">{{ post.title_es | strip_html }}</span>
+            <span class="lang-en">{{ post.title | strip_html | newline_to_br }}</span>
+            <span class="lang-es">{{ post.title_es | strip_html | newline_to_br }}</span>
           {% else %}
-            {{ post.title | strip_html }}
+            {{ post.title | strip_html | newline_to_br }}
           {% endif %}
         </h2>
 

@@ -4,11 +4,11 @@
 
   {% capture pagetitle %}
     {%- if page.share-title -%}
-      {{ page.share-title | strip_html | xml_escape }}
+      {{ page.share-title | strip_html | strip_newlines | xml_escape }}
     {%- elsif page.title -%}
-      {{ page.title | strip_html | xml_escape  }}
+      {{ page.title | strip_html | strip_newlines | xml_escape }}
     {%- else -%}
-      {{ site.title | strip_html | xml_escape }}
+      {{ site.title | strip_html | strip_newlines | xml_escape }}
     {%- endif -%}
   {% endcapture %}
 
@@ -22,13 +22,13 @@
 
   {% capture pagetitle_es %}
     {%- if page.title_es -%}
-      {{ page.title_es | strip_html | xml_escape }}
+      {{ page.title_es | strip_html | strip_newlines | xml_escape }}
     {%- elsif page.share-title -%}
-      {{ page.share-title | strip_html | xml_escape }}
+      {{ page.share-title | strip_html | strip_newlines | xml_escape }}
     {%- elsif page.title -%}
-      {{ page.title | strip_html | xml_escape }}
+      {{ page.title | strip_html | strip_newlines | xml_escape }}
     {%- else -%}
-      {{ site.title | strip_html | xml_escape }}
+      {{ site.title | strip_html | strip_newlines | xml_escape }}
     {%- endif -%}
   {% endcapture %}
 
