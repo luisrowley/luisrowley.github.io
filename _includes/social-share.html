@@ -7,20 +7,35 @@
 {% endfor %}
 
 {% if any-share-links %}
-<section id = "social-share-section">
-  <span class="sr-only">Share: </span>
+<section id="social-share-section" class="boquetron-share-bar" aria-label="Share article">
+  <span class="boquetron-share-label">
+    <span class="lang-en">Share:</span>
+    <span class="lang-es">Compartir:</span>
+  </span>
+
+  <button
+    type="button"
+    class="btn-native-share"
+    id="boquetron-native-share"
+    hidden
+    data-title-en="{{ page.title | strip_html | xml_escape }}"
+    data-title-es="{{ page.title_es | default: page.title | strip_html | xml_escape }}">
+    <i class="fas fa-share-nodes" aria-hidden="true"></i>
+    <span class="lang-en">Share</span>
+    <span class="lang-es">Compartir</span>
+  </button>
 
   {% if site.share-links-active.twitter %}
     <a href="https://twitter.com/intent/tweet?text={{ page.title | strip_html | url_encode }}&url={{ page.url | absolute_url | url_encode }}"
-      class="btn btn-social-icon btn-twitter" title="Share on X (Twitter)">
+      class="btn btn-social-icon btn-twitter btn-x-share" title="Share on X" target="_blank" rel="noopener">
       <span class="fab fa-fw fa-x-twitter" aria-hidden="true"></span>
-      <span class="sr-only">X (Twitter)</span>
+      <span class="sr-only">X</span>
     </a>
   {% endif %}
 
   {% if site.share-links-active.facebook %}
     <a href="https://www.facebook.com/sharer/sharer.php?u={{ page.url | absolute_url | url_encode }}"
-      class="btn btn-social-icon btn-facebook" title="Share on Facebook">
+      class="btn btn-social-icon btn-facebook" title="Share on Facebook" target="_blank" rel="noopener">
       <span class="fab fa-fw fa-facebook" aria-hidden="true"></span>
       <span class="sr-only">Facebook</span>
     </a>
@@ -28,7 +43,7 @@
 
   {% if site.share-links-active.linkedin %}
     <a href="https://www.linkedin.com/shareArticle?mini=true&url={{ page.url | absolute_url | url_encode }}"
-      class="btn btn-social-icon btn-linkedin" title="Share on LinkedIn">
+      class="btn btn-social-icon btn-linkedin" title="Share on LinkedIn" target="_blank" rel="noopener">
       <span class="fab fa-fw fa-linkedin" aria-hidden="true"></span>
       <span class="sr-only">LinkedIn</span>
     </a>
@@ -36,7 +51,7 @@
 
   {% if site.share-links-active.vk %}
     <a href="https://vk.com/share.php?url={{ page.url | absolute_url | url_encode }}"
-      class="btn btn-social-icon btn-vk" title="Share on VK">
+      class="btn btn-social-icon btn-vk" title="Share on VK" target="_blank" rel="noopener">
       <span class="fab fa-fw fa-vk" aria-hidden="true"></span>
       <span class="sr-only">VK</span>
     </a>
@@ -44,12 +59,24 @@
 
   {% if site.share-links-active.reddit %}
     <a href="https://www.reddit.com/submit?url={{ page.url | absolute_url | url_encode }}"
-      class="btn btn-social-icon btn-reddit" title="Share on Reddit">
+      class="btn btn-social-icon btn-reddit" title="Share on Reddit" target="_blank" rel="noopener">
       <span class="fab fa-fw fa-reddit" aria-hidden="true"></span>
       <span class="sr-only">Reddit</span>
     </a>
   {% endif %}
 
+  <script>
+    (function() {
+      var shareBtn = document.getElementById('boquetron-native-share');
+      if (shareBtn && navigator.share) {
+        shareBtn.hidden = false;
+        shareBtn.addEventListener('click', function() {
+          var lang = document.documentElement.getAttribute('data-lang') === 'es' ? 'es' : 'en';
+          var title = shareBtn.getAttribute('data-title-' + lang) || document.title;
+          navigator.share({ title: title, url: window.location.href }).catch(function() {});
+        });
+      }
+    })();
+  </script>
 </section>
-
 {% endif %}

@@ -1,22 +1,20 @@
-<!--- "ReadTime on GitHub Jekyll" (c) 2020 Ruby Griffith Ramirez, MIT License -->
-
-{% assign ReadTime = page.content | strip_html | number_of_words %}
+{% assign total_words = page.content | strip_html | number_of_words %}
 {% if page.content contains 'class="lang-es"' %}
-  {% assign ReadTime = ReadTime | divided_by: 2 %}
+  {% assign parts_es = page.content | split: 'class="lang-es"' %}
+  {% assign es_words = parts_es | last | strip_html | number_of_words %}
+  {% assign en_words = parts_es | first | strip_html | number_of_words %}
+  {% if es_words > en_words %}
+    {% assign effective_words = es_words %}
+  {% else %}
+    {% assign effective_words = en_words %}
+  {% endif %}
+{% else %}
+  {% assign effective_words = total_words %}
 {% endif %}
-{% assign calcReadTime = ReadTime | float %}
-{% assign finalReadTime = calcReadTime | divided_by:200 | round: 2 %}
-{% assign number = finalReadTime | round %}
-{% if number >= 1 %}
-  <span class="post-meta">
-    <span class="d-none d-md-inline middot">&middot;</span>
-    <span class="lang-en">{{ number }} minute read</span>
-    <span class="lang-es">{{ number }} min de lectura</span>
-  </span>
-{% elsif number < 1 %}
-  <span class="post-meta">
-    <span class="d-none d-md-inline middot">&middot;</span>
-    <span class="lang-en">&lt; 1 minute read</span>
-    <span class="lang-es">&lt; 1 min de lectura</span>
-  </span>
-{% endif %}
+{% assign read_mins = effective_words | divided_by: 200.0 | ceil %}
+{% if read_mins < 1 %}{% assign read_mins = 1 %}{% endif %}
+<span class="post-meta post-meta-readtime">
+  <span class="middot" aria-hidden="true">&middot;</span>
+  <span class="lang-en">{{ read_mins }} min read</span>
+  <span class="lang-es">{{ read_mins }} min de lectura</span>
+</span>

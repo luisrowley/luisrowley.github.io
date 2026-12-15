@@ -1,18 +1,23 @@
 /**
  * Boquetron — Image Modal / Lightbox for blog posts
- * Expands post images on click (or Enter/Space) in a full-viewport modal.
+ * Expands post images on tap/click (or Enter/Space) with 2.2x touch pan-and-zoom for schematics.
  */
 (function () {
   var IMAGE_EXT_RE = /\.(png|jpe?g|gif|webp|svg|avif|bmp)(\?.*)?(#.*)?$/i;
+  var ZOOM_FACTOR = 2.2;
 
   var I18N = {
     en: {
-      zoomHint: 'Click to enlarge',
+      zoomHint: 'Tap or click to enlarge',
+      zoomInLabel: 'Zoom in (2.2x)',
+      zoomOutLabel: 'Reset zoom (1x)',
       closeLabel: 'Close expanded image (Esc)',
       dialogLabel: 'Expanded image view'
     },
     es: {
-      zoomHint: 'Haz clic para ampliar',
+      zoomHint: 'Toca o haz clic para ampliar',
+      zoomInLabel: 'Ampliar detalle (2.2x)',
+      zoomOutLabel: 'Restablecer zoom (1x)',
       closeLabel: 'Cerrar imagen ampliada (Esc)',
       dialogLabel: 'Vista ampliada de la imagen'
     }
@@ -31,11 +36,72 @@
     if (!postContainers.length) return;
 
     var modal = null;
+    var stage = null;
     var modalImg = null;
     var modalCaption = null;
+    var zoomBtn = null;
     var closeBtn = null;
     var lastFocusedEl = null;
     var clearSrcTimer = null;
+    var isZoomed = false;
+    var pointerStart = null;
+
+    function updateZoomButtonUI() {
+      if (!zoomBtn) return;
+      var strings = getStrings();
+      var label = isZoomed ? strings.zoomOutLabel : strings.zoomInLabel;
+      zoomBtn.setAttribute('aria-label', label);
+      zoomBtn.setAttribute('title', label);
+      zoomBtn.setAttribute('aria-pressed', isZoomed ? 'true' : 'false');
+      zoomBtn.innerHTML = isZoomed
+        ? '<i class="fas fa-search-minus" aria-hidden="true"></i>'
+        : '<i class="fas fa-search-plus" aria-hidden="true"></i>';
+    }
+
+    function setZoomState(enable, clientX, clientY) {
+      if (!modal || !stage || !modalImg) return;
+
+      if (!enable) {
+        isZoomed = false;
+        modal.classList.remove('is-zoomed');
+        modalImg.style.width = '';
+        modalImg.style.maxWidth = '';
+        modalImg.style.maxHeight = '';
+        stage.scrollLeft = 0;
+        stage.scrollTop = 0;
+        updateZoomButtonUI();
+        return;
+      }
+
+      var rect = modalImg.getBoundingClientRect();
+      var baseWidth = rect.width || 340;
+      var relX = 0.5;
+      var relY = 0.5;
+
+      if (typeof clientX === 'number' && typeof clientY === 'number' && rect.width > 0 && rect.height > 0) {
+        relX = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+        relY = Math.min(1, Math.max(0, (clientY - rect.top) / rect.height));
+      }
+
+      isZoomed = true;
+      modal.classList.add('is-zoomed');
+      var targetWidth = Math.round(baseWidth * ZOOM_FACTOR);
+      modalImg.style.width = targetWidth + 'px';
+      modalImg.style.maxWidth = 'none';
+      modalImg.style.maxHeight = 'none';
+      updateZoomButtonUI();
+
+      requestAnimationFrame(function () {
+        var maxScrollX = stage.scrollWidth - stage.clientWidth;
+        var maxScrollY = stage.scrollHeight - stage.clientHeight;
+        if (maxScrollX > 0) {
+          stage.scrollLeft = Math.round(relX * stage.scrollWidth - stage.clientWidth / 2);
+        }
+        if (maxScrollY > 0) {
+          stage.scrollTop = Math.round(relY * stage.scrollHeight - stage.clientHeight / 2);
+        }
+      });
+    }
 
     function ensureModal() {
       if (modal) return;
@@ -50,39 +116,76 @@
       modal.setAttribute('aria-hidden', 'true');
       modal.setAttribute('aria-label', strings.dialogLabel);
 
+      var toolbar = document.createElement('div');
+      toolbar.className = 'boquetron-modal-toolbar';
+
+      zoomBtn = document.createElement('button');
+      zoomBtn.type = 'button';
+      zoomBtn.className = 'boquetron-modal-btn boquetron-modal-zoom';
+
       closeBtn = document.createElement('button');
       closeBtn.type = 'button';
-      closeBtn.className = 'boquetron-modal-close';
+      closeBtn.className = 'boquetron-modal-btn boquetron-modal-close';
       closeBtn.setAttribute('aria-label', strings.closeLabel);
       closeBtn.setAttribute('title', strings.closeLabel);
       closeBtn.innerHTML = '<span aria-hidden="true">&times;</span>';
 
+      toolbar.appendChild(zoomBtn);
+      toolbar.appendChild(closeBtn);
+
       var contentWrap = document.createElement('div');
       contentWrap.className = 'boquetron-modal-content';
+
+      stage = document.createElement('div');
+      stage.className = 'boquetron-modal-stage';
 
       modalImg = document.createElement('img');
       modalImg.className = 'boquetron-modal-img';
       modalImg.alt = '';
+      modalImg.draggable = false;
 
       modalCaption = document.createElement('div');
       modalCaption.className = 'boquetron-modal-caption';
 
-      contentWrap.appendChild(modalImg);
+      stage.appendChild(modalImg);
+      contentWrap.appendChild(stage);
       contentWrap.appendChild(modalCaption);
-      modal.appendChild(closeBtn);
+      modal.appendChild(toolbar);
       modal.appendChild(contentWrap);
       document.body.appendChild(modal);
+
+      updateZoomButtonUI();
+
+      zoomBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setZoomState(!isZoomed);
+      });
 
       closeBtn.addEventListener('click', function (e) {
         e.stopPropagation();
         closeModal();
       });
 
-      modal.addEventListener('click', function (e) {
-        // Allow interacting with links or selecting text inside the caption
-        if (e.target.closest('.boquetron-modal-caption a')) {
-          return;
+      modalImg.addEventListener('pointerdown', function (e) {
+        pointerStart = { x: e.clientX, y: e.clientY };
+      });
+
+      modalImg.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (pointerStart) {
+          var dx = Math.abs(e.clientX - pointerStart.x);
+          var dy = Math.abs(e.clientY - pointerStart.y);
+          pointerStart = null;
+          if (dx > 8 || dy > 8) return;
         }
+        setZoomState(!isZoomed, e.clientX, e.clientY);
+      });
+
+      modal.addEventListener('click', function (e) {
+        if (e.target.closest('.boquetron-modal-toolbar')) return;
+        if (e.target.closest('.boquetron-modal-stage') && isZoomed) return;
+        if (e.target === modalImg) return;
+        if (e.target.closest('.boquetron-modal-caption a')) return;
         if (e.target.closest('.boquetron-modal-caption')) {
           var selection = window.getSelection ? String(window.getSelection()) : '';
           if (selection.length > 0) return;
@@ -97,6 +200,7 @@
         modal.setAttribute('aria-label', strings.dialogLabel);
         closeBtn.setAttribute('aria-label', strings.closeLabel);
         closeBtn.setAttribute('title', strings.closeLabel);
+        updateZoomButtonUI();
       }
 
       var zoomables = document.querySelectorAll('.boquetron-zoomable[data-auto-title="true"]');
@@ -108,6 +212,7 @@
     function openModal(src, altText, captionHtml, triggerEl) {
       if (!src) return;
       ensureModal();
+      setZoomState(false);
       syncModalLang();
 
       if (clearSrcTimer) {
@@ -134,7 +239,6 @@
       modal.setAttribute('aria-hidden', 'false');
       document.body.classList.add('boquetron-modal-open');
 
-      // Force reflow so the opening transition runs cleanly on first mount
       void modal.offsetWidth;
       modal.classList.add('is-open');
 
@@ -148,6 +252,7 @@
     function closeModal() {
       if (!modal || !modal.classList.contains('is-open')) return;
 
+      setZoomState(false);
       modal.classList.remove('is-open');
       modal.setAttribute('aria-hidden', 'true');
       document.body.classList.remove('boquetron-modal-open');
@@ -169,6 +274,12 @@
       if (e.key === 'Escape') {
         e.preventDefault();
         closeModal();
+      } else if (e.key === '+' || e.key === '=') {
+        e.preventDefault();
+        setZoomState(true);
+      } else if (e.key === '-' || e.key === '0') {
+        e.preventDefault();
+        setZoomState(false);
       } else if (e.key === 'Tab') {
         var focusables = modal.querySelectorAll('button, a[href]');
         if (focusables.length === 1) {
@@ -192,7 +303,6 @@
         if (link.hasAttribute('data-lightbox') || IMAGE_EXT_RE.test(href)) {
           targetSrc = link.href;
         } else {
-          // Image is wrapped in a normal navigation link; preserve link behavior
           return null;
         }
       }
@@ -209,6 +319,22 @@
       };
     }
 
+    function attachZoomBadge(targetNode) {
+      var parent = targetNode.parentNode;
+      if (!parent || parent.classList.contains('boquetron-zoom-frame')) return;
+
+      var frame = document.createElement('span');
+      frame.className = 'boquetron-zoom-frame';
+      parent.insertBefore(frame, targetNode);
+      frame.appendChild(targetNode);
+
+      var badge = document.createElement('span');
+      badge.className = 'boquetron-zoom-badge';
+      badge.setAttribute('aria-hidden', 'true');
+      badge.innerHTML = '<i class="fas fa-search-plus"></i>';
+      frame.appendChild(badge);
+    }
+
     var strings = getStrings();
     for (var c = 0; c < postContainers.length; c++) {
       var imgs = postContainers[c].querySelectorAll('img');
@@ -223,6 +349,8 @@
             img.setAttribute('data-auto-title', 'true');
             img.setAttribute('title', strings.zoomHint);
           }
+
+          attachZoomBadge(resolved.link || img);
 
           if (resolved.link) {
             resolved.link.classList.add('boquetron-zoomable-link');
@@ -277,4 +405,3 @@
     initLightbox();
   }
 })();
-

@@ -1,17 +1,53 @@
 {% if site.post_search %}
 
-<div id="beautifuljekyll-search-overlay">
+<div id="beautifuljekyll-search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+  <div class="boquetron-search-dialog">
+    <div class="boquetron-search-bar">
+      <i class="fas fa-search boquetron-search-icon" aria-hidden="true"></i>
+      <input
+        type="search"
+        id="nav-search-input"
+        placeholder="Search articles, components, tags..."
+        data-placeholder-en="Search articles, components, tags..."
+        data-placeholder-es="Buscar artículos, componentes, etiquetas..."
+        autocomplete="off"
+        autocorrect="off"
+        spellcheck="false">
+      <button type="button" id="nav-search-exit" title="Close search" aria-label="Close search">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <ul id="search-results-container" role="list"></ul>
+  </div>
 
-  <div id="nav-search-exit" title="Exit search">✕</div>
-  <input type="text" id="nav-search-input" placeholder="Search">
-  <ul id="search-results-container"></ul>
-  
   <script src="https://unpkg.com/simple-jekyll-search@latest/dest/simple-jekyll-search.min.js"></script>
   <script>
     SimpleJekyllSearch({
       searchInput: document.getElementById('nav-search-input'),
       resultsContainer: document.getElementById('search-results-container'),
-      json: '{{ site.baseurl }}/assets/data/searchcorpus.json' 
+      json: '{{ "/assets/data/searchcorpus.json" | relative_url }}',
+      searchResultTemplate:
+        '<li class="search-result-item">' +
+          '<a class="search-result-card" href="{url}">' +
+            '<span class="search-result-meta">' +
+              '<span class="lang-en">{date}</span>' +
+              '<span class="lang-es">{date_es}</span>' +
+            '</span>' +
+            '<span class="search-result-title">' +
+              '<span class="lang-en">{title}</span>' +
+              '<span class="lang-es">{title_es}</span>' +
+            '</span>' +
+            '<span class="search-result-sub">' +
+              '<span class="lang-en">{subtitle}</span>' +
+              '<span class="lang-es">{subtitle_es}</span>' +
+            '</span>' +
+          '</a>' +
+        '</li>',
+      noResultsText:
+        '<li class="search-no-results">' +
+          '<span class="lang-en">No matching results found.</span>' +
+          '<span class="lang-es">No se encontraron resultados.</span>' +
+        '</li>'
     });
   </script>
 </div>

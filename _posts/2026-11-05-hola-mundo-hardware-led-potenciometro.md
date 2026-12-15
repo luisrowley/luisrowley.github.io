@@ -1,9 +1,9 @@
 ---
 layout: post
 title: "The Hardware 'Hello World': LED Brightness Control with a Potentiometer"
-title_es: "El 'Hola Mundo' del Hardware: Control de Intensidad LED con potenciómetro"
+title_es: "El 'Hola Mundo' del Hardware"
 subtitle: "Ohm's Law, power dissipation calculations, and the danger of standalone potentiometers"
-subtitle_es: "Ley de Ohm, cálculos de disipación de potencia y el peligro de los potenciómetros aislados"
+subtitle_es: "Control de Intensidad LED con potenciómetro y el peligro de los potenciómetros aislados"
 thumbnail-img: /assets/img/posts/01-led-potenciometro/led-potenciometro-bench.jpg
 tags: [fundamentals, led, ohms-law, ltspice, measurements]
 tags_es: [fundamentos, led, ley-de-ohm, ltspice, mediciones]

@@ -25,9 +25,18 @@ let BeautifulJekyllJS = {
       $(".navbar").removeClass("top-nav-expanded");
     });
 
-    // On mobile, collapse the navbar after selecting a menu item
+    // On mobile, collapse the navbar after selecting a menu item or tapping outside
     $('#main-navbar a:not(.dropdown-toggle)').click(function() {
       $('#main-navbar').collapse('hide');
+    });
+
+    document.addEventListener('click', function(e) {
+      const navCollapse = document.getElementById('main-navbar');
+      if (navCollapse && navCollapse.classList.contains('show')) {
+        if (!e.target.closest('.navbar-custom')) {
+          $('#main-navbar').collapse('hide');
+        }
+      }
     });
 
     // show the big header image
@@ -118,25 +127,37 @@ let BeautifulJekyllJS = {
   },
 
   initSearch : function() {
-    if (!document.getElementById("beautifuljekyll-search-overlay")) {
+    const overlay = document.getElementById("beautifuljekyll-search-overlay");
+    if (!overlay) {
       return;
     }
 
-    $("#nav-search-link").click(function(e) {
-      e.preventDefault();
-      $("#beautifuljekyll-search-overlay").show();
+    const openSearch = function(e) {
+      if (e) e.preventDefault();
+      $('#main-navbar').collapse('hide');
+      $("#beautifuljekyll-search-overlay").addClass("is-open").show();
       $("#nav-search-input").focus().select();
       $("body").addClass("overflow-hidden");
-    });
-    $("#nav-search-exit").click(function(e) {
-      e.preventDefault();
-      $("#beautifuljekyll-search-overlay").hide();
+    };
+
+    const closeSearch = function(e) {
+      if (e) e.preventDefault();
+      $("#beautifuljekyll-search-overlay").removeClass("is-open").hide();
       $("body").removeClass("overflow-hidden");
+    };
+
+    $(".js-open-search, #nav-search-link").on("click", openSearch);
+    $("#nav-search-exit").on("click", closeSearch);
+
+    $(overlay).on("click", function(e) {
+      if (e.target === overlay) {
+        closeSearch();
+      }
     });
+
     $(document).on('keyup', function(e) {
-      if (e.key == "Escape") {
-        $("#beautifuljekyll-search-overlay").hide();
-        $("body").removeClass("overflow-hidden");
+      if (e.key === "Escape" && $(overlay).is(":visible")) {
+        closeSearch();
       }
     });
   }

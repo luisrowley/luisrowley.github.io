@@ -1,22 +1,35 @@
-<nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom {% if page.nav-short %}top-nav-short-permanent{% else %}top-nav-regular{% endif %}">
+<nav class="navbar navbar-expand-xl navbar-dark fixed-top navbar-custom {% if page.nav-short %}top-nav-short-permanent{% else %}top-nav-regular{% endif %}">
 
   {%- if site.title-img -%}
-    <a class="navbar-brand navbar-brand-logo" href="{{ '/' | absolute_url }}"><img alt="{{ site.title }} Logo" src="{{ site.title-img | relative_url}}"/></a>
+    <a class="navbar-brand navbar-brand-logo" href="{{ '/' | relative_url }}">
+      <img alt="{{ site.title }} Logo" src="{{ site.title-img | relative_url }}" width="360" height="120" decoding="async" />
+    </a>
   {%- elsif site.title -%}
-    <a class="navbar-brand" href="{{ '/' | absolute_url }}">{{ site.title }}</a>
+    <a class="navbar-brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
   {%- endif -%}
 
-  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
-    <span class="navbar-toggler-icon"></span>
-  </button>
+  <div class="navbar-mobile-actions d-flex d-xl-none align-items-center ml-auto">
+    {% if site.post_search %}
+      <button type="button" class="nav-mobile-icon-btn js-open-search" aria-label="Search" title="Search">
+        <i class="fas fa-search" aria-hidden="true"></i>
+      </button>
+    {% endif %}
+    <div class="lang-switch lang-switch-mobile" role="group" aria-label="Language selector">
+      <button type="button" class="lang-toggle-btn" data-set-lang="en" title="Read in English">EN</button>
+      <button type="button" class="lang-toggle-btn" data-set-lang="es" title="Leer en Español">ES</button>
+    </div>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+  </div>
 
   <div class="collapse navbar-collapse" id="main-navbar">
     <ul class="navbar-nav ml-auto">
       {%- for link in site.navbar-links -%}
         {%- if link[1].first %}
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{{ link[0] }}</a>
-            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown-{{ forloop.index }}" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{{ link[0] }}</a>
+            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown-{{ forloop.index }}">
               {%- for childlink in link[1] -%}
                 {%- for linkparts in childlink %}
                   <a class="dropdown-item" href="{{ linkparts[1] | relative_url }}">{{ linkparts[0] }}</a>
@@ -31,14 +44,14 @@
         {%- endif -%}
       {%- endfor -%}
       {% if site.post_search %}
-        <li class="nav-item">
-          <a class="nav-link" id="nav-search-link" href="#" title="Search">
-            <span id="nav-search-icon" class="fa fa-search"></span>
+        <li class="nav-item d-none d-xl-block">
+          <a class="nav-link js-open-search" id="nav-search-link" href="#" title="Search" aria-label="Search">
+            <span id="nav-search-icon" class="fa fa-search" aria-hidden="true"></span>
             <span id="nav-search-text">Search</span>
           </a>
         </li>
       {%- endif -%}
-      <li class="nav-item nav-lang-item d-flex align-items-center">
+      <li class="nav-item nav-lang-item d-none d-xl-flex align-items-center">
         <div class="lang-switch" role="group" aria-label="Language selector">
           <button type="button" class="lang-toggle-btn" data-set-lang="en" title="Read in English">EN</button>
           <button type="button" class="lang-toggle-btn" data-set-lang="es" title="Leer en Español">ES</button>
@@ -56,8 +69,8 @@
   {% if site.avatar and page.show-avatar != false %}
     <div class="avatar-container">
       <div class="avatar-img-border">
-        <a href="{{ '/' | absolute_url }}">
-          <img alt="Navigation bar avatar" class="avatar-img" src="{{ site.avatar | relative_url }}" />
+        <a href="{{ '/' | relative_url }}">
+          <img alt="Navigation bar avatar" class="avatar-img" src="{{ site.avatar | relative_url }}" width="96" height="96" decoding="async" />
         </a>
       </div>
     </div>

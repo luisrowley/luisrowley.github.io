@@ -1,23 +1,51 @@
 ---
 layout: null
 ---
-[ 
-{% for post in site.posts %} 
-{ 
-"title"    : "{% if post.title != "" %}{{ post.title | strip_html | escape }}{% else %}{{ post.excerpt | strip_html | escape | strip }}{%endif%}", 
-"desc"     : "{% if post.title != "" %}{{ post.title | strip_html | escape }}{% else %}{{ post.excerpt | strip_html | escape | strip }}{%endif%}", 
-"category" : "{{ post.tags | join: ', ' }}", 
-"url"      : "{{ site.baseurl }}{{ post.url | escape }}", 
-"date"     : "{{ post.date | date: "%B %e, %Y" | default: "January 1, 1970" }}" 
-}, 
-{% endfor %} 
-{% for page in site.html_pages %}{% if page.title != "{title}" and page.title != "404 - Page not found" %} 
-{ 
-"title"    : "{% if page.title != "" %}{{ page.title | strip_html | escape }}{% else %}{{ page.excerpt | strip_html | escape | strip }}{% endif %}", 
-"desc"     : "{% if page.title != "" %}{{ page.title | strip_html | escape }}{% else %}{{ page.excerpt | strip_html | escape | strip }}{% endif %}", 
-"category" : "{% if page.tags %}{{ page.tags | join: ', ' }}{% else %}page{% endif %}", 
-"url"      : "{{ site.baseurl }}{{ page.url }}", 
-"date"     : "{{ page.date | date: '%B %e, %Y' | default: "January 1, 1970" }}" 
-}{% unless forloop.last %},{% endunless %} 
-{% endif %}{% endfor %} 
+{%- assign months_short_es = "ene,feb,mar,abr,may,jun,jul,ago,sep,oct,nov,dic" | split: "," -%}
+[
+{%- assign first_item = true -%}
+{%- for post in site.posts -%}
+  {%- unless first_item -%},{%- endunless -%}
+  {%- assign first_item = false -%}
+  {%- assign month_idx = post.date | date: "%-m" | minus: 1 -%}
+  {%- capture date_es -%}{{ post.date | date: "%-d" }} {{ months_short_es[month_idx] }} {{ post.date | date: "%Y" }}{%- endcapture -%}
+  {%- assign title_en = post.title | default: post.excerpt | strip_html | strip -%}
+  {%- assign title_es = post.title_es | default: title_en | strip_html | strip -%}
+  {%- assign sub_en = post.subtitle | default: "" | strip_html | strip -%}
+  {%- assign sub_es = post.subtitle_es | default: sub_en | strip_html | strip -%}
+  {%- assign tags_en = post.tags | join: ", " -%}
+  {%- if post.tags_es -%}{%- assign tags_es = post.tags_es | join: ", " -%}{%- else -%}{%- assign tags_es = tags_en -%}{%- endif -%}
+  {
+    "title": {{ title_en | jsonify }},
+    "title_es": {{ title_es | jsonify }},
+    "subtitle": {{ sub_en | jsonify }},
+    "subtitle_es": {{ sub_es | jsonify }},
+    "category": {{ tags_en | jsonify }},
+    "category_es": {{ tags_es | jsonify }},
+    "url": {{ post.url | relative_url | jsonify }},
+    "date": {{ post.date | date: "%b %-d, %Y" | jsonify }},
+    "date_es": {{ date_es | jsonify }}
+  }
+{%- endfor -%}
+{%- for page in site.html_pages -%}
+  {%- if page.title and page.title != "" and page.title != "{title}" and page.title != "404 - Page not found" and page.url != "/" -%}
+    {%- unless first_item -%},{%- endunless -%}
+    {%- assign first_item = false -%}
+    {%- assign p_title_en = page.title | strip_html | strip -%}
+    {%- assign p_title_es = page.title_es | default: p_title_en | strip_html | strip -%}
+    {%- assign p_sub_en = page.subtitle | default: "" | strip_html | strip -%}
+    {%- assign p_sub_es = page.subtitle_es | default: p_sub_en | strip_html | strip -%}
+  {
+    "title": {{ p_title_en | jsonify }},
+    "title_es": {{ p_title_es | jsonify }},
+    "subtitle": {{ p_sub_en | jsonify }},
+    "subtitle_es": {{ p_sub_es | jsonify }},
+    "category": "page",
+    "category_es": "página",
+    "url": {{ page.url | relative_url | jsonify }},
+    "date": "Page",
+    "date_es": "Página"
+  }
+  {%- endif -%}
+{%- endfor -%}
 ]

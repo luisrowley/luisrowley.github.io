@@ -44,6 +44,14 @@
       btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
     }
 
+    var searchInput = document.getElementById('nav-search-input');
+    if (searchInput) {
+      var localizedPlaceholder = searchInput.getAttribute('data-placeholder-' + normalized);
+      if (localizedPlaceholder) {
+        searchInput.setAttribute('placeholder', localizedPlaceholder);
+      }
+    }
+
     if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
       window.MathJax.typesetPromise();
     }

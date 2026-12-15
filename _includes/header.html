@@ -6,17 +6,17 @@
     {% assign imgnum = forloop.index %}
     {% for imginfo in bigimg %}
     {% if imginfo[0] %}
-      data-img-src-{{ imgnum }}="{{ imginfo[0] | absolute_url }}"
+      data-img-src-{{ imgnum }}="{{ imginfo[0] | relative_url }}"
       data-img-desc-{{ imgnum }}="{{ imginfo[1] }}"
     {% else %}
-      data-img-src-{{ imgnum }}="{{ imginfo | absolute_url }}"
+      data-img-src-{{ imgnum }}="{{ imginfo | relative_url }}"
     {% endif %}
     {% endfor %}
     {% endfor %}
   ></div>
 {% endif %}
 
-<header class="header-section {% if page.cover-img %}has-img{% endif %}">
+<header class="header-section {% if page.cover-img %}has-img{% endif %} header-type-{{ include.type }}">
 <div class="intro-header {% if page.cover-img %} big-img {% endif %}">
   {% if page.cover-img or page.title %}
   <div class="container-md">
@@ -35,12 +35,12 @@
               <br/>
             {% endif %}
           </h1>
-          {% if page.subtitle %}
+          {% if page.subtitle or page.subtitle_es %}
             {% if include.type == "page" %}
               <hr class="small">
               <span class="{{ include.type }}-subheading">
                 {% if page.subtitle_es %}
-                  <span class="lang-en">{{ page.subtitle | strip_html }}</span>
+                  <span class="lang-en">{{ page.subtitle | default: page.subtitle_es | strip_html }}</span>
                   <span class="lang-es">{{ page.subtitle_es | strip_html }}</span>
                 {% else %}
                   {{ page.subtitle | strip_html }}
@@ -49,7 +49,7 @@
             {% else %}
               <h2 class="{{ include.type }}-subheading">
                 {% if page.subtitle_es %}
-                  <span class="lang-en">{{ page.subtitle | strip_html }}</span>
+                  <span class="lang-en">{{ page.subtitle | default: page.subtitle_es | strip_html }}</span>
                   <span class="lang-es">{{ page.subtitle_es | strip_html }}</span>
                 {% else %}
                   {{ page.subtitle | strip_html }}
@@ -59,26 +59,31 @@
           {% endif %}
           
           {% if include.type == "post" %} 
-            {% assign months_es = "enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre" | split: "," %}
+            {% assign months_short_es = "ene,feb,mar,abr,may,jun,jul,ago,sep,oct,nov,dic" | split: "," %}
             {% assign month_idx = page.date | date: "%-m" | minus: 1 %}
-            {% if page.author %}
-              <span class="lang-en">By</span><span class="lang-es">Por</span> <strong>{{ page.author | strip_html }}</strong><br>
-            {% endif%}
-            <span class="post-meta">
-              <span class="lang-en">Posted on {{ page.date | date: date_format }}</span>
-              <span class="lang-es">Publicado el {{ page.date | date: "%-d" }} de {{ months_es[month_idx] }} de {{ page.date | date: "%Y" }}</span>
-            </span>
-            {% if page.last-updated %}
-              {% assign upd_month_idx = page.last-updated | date: "%-m" | minus: 1 %}
-              <span class="post-meta">
-                <span class="d-none d-md-inline middot">&middot;</span>
-                <span class="lang-en">Last updated {{ page.last-updated | date: date_format }}</span>
-                <span class="lang-es">Última actualización {{ page.last-updated | date: "%-d" }} de {{ months_es[upd_month_idx] }} de {{ page.last-updated | date: "%Y" }}</span>
-              </span>
-            {% endif %}
-            {% if page.readtime %}
-              {% include readtime.html %}
-            {% endif %}
+            <div class="post-header-meta">
+              {% if page.author %}
+                <span class="post-meta post-meta-author">
+                  <span class="lang-en">By</span><span class="lang-es">Por</span> <strong>{{ page.author | strip_html }}</strong>
+                </span>
+                <span class="middot" aria-hidden="true">&middot;</span>
+              {% endif %}
+              <time class="post-meta post-meta-date" datetime="{{ page.date | date_to_xmlschema }}">
+                <span class="lang-en">{{ page.date | date: "%b %-d, %Y" }}</span>
+                <span class="lang-es">{{ page.date | date: "%-d" }} {{ months_short_es[month_idx] }} {{ page.date | date: "%Y" }}</span>
+              </time>
+              {% if page.last-updated %}
+                {% assign upd_month_idx = page.last-updated | date: "%-m" | minus: 1 %}
+                <span class="post-meta post-meta-updated">
+                  <span class="middot" aria-hidden="true">&middot;</span>
+                  <span class="lang-en">Updated {{ page.last-updated | date: "%b %-d, %Y" }}</span>
+                  <span class="lang-es">Actualizado {{ page.last-updated | date: "%-d" }} {{ months_short_es[upd_month_idx] }} {{ page.last-updated | date: "%Y" }}</span>
+                </span>
+              {% endif %}
+              {% if page.readtime %}
+                {% include readtime.html %}
+              {% endif %}
+            </div>
             <div class="post-lang-bar">
               <div class="lang-switch lang-switch-post" role="group" aria-label="Post language selector">
                 <i class="fas fa-globe lang-switch-icon" aria-hidden="true"></i>
