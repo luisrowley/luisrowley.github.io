@@ -139,4 +139,51 @@ Antes de tocar la protoboard, validamos el comportamiento en todo el recorrido d
 
 ### Montaje en protoboard
 
+![Montaje físico real en el taller](/assets/img/posts/01-led-potenciometro/montaje-componentes-protoboard.jpg)
+
+![Montaje físico real en el taller 2](/assets/img/posts/01-led-potenciometro/montaje-componentes-protoboard-2.jpg)
+
+He añadido unas imágenes del circuito visto desde dos perspectivas para mayor claridad.
+
+Durante el montaje en la protoboard es posible encontrar el clásico problema de las patillas planas del potenciómetro, **por lo que hay que asegurarse de que estén bien insertadas y hagan buen contacto.**
+
+Otra comprobación importante es la de **medir la resistencia de potenciómetro con el multímetro antes de conectar a CC** para asegurarte de que está bien y no hay cortos.
+
+### Demostración en vídeo
+
+Aquí podemos ver cómo al ir girando el eje del potenciómetro, varía la intensidad luminosa del LED. Esta luminosidad varía a razón de la gráfica de corriente I(D1). 
+
+<video controls autoplay loop muted playsinline width="100%">
+  <source src="/assets/img/posts/01-led-potenciometro/operacion-potenciometro-led.mp4" type="video/mp4">
+  Tu navegador no soporta vídeo HTML5.
+</video>
+
+> **Nota sobre la percepción del brillo:** Al girar el potenciómetro se comprueba que **la intensidad del LED no varía de forma lineal**. Tal y como adelantaba la curva hiperbólica de corriente en LTspice ($I \propto 1/R$), durante gran parte del recorrido el brillo sube muy despacio y, al acercarse al extremo mínimo de resistencia, aumenta de forma mucho más pronunciada.
+
+### Contraste de resultados: Teoría vs. Medición Real
+
+Para medir la corriente real se abrió el circuito en el ánodo del LED intercalando el multímetro en serie (escala mA DC), y las tensiones se midieron en paralelo (escala V DC).
+
+| Magnitud medida | Cálculo teórico | Simulación LTspice | Mediciones reales |
+| :--- | :---: | :---: | :---: |
+| **Tensión de fuente ($V_{cc}$)** | $12.00\text{ V}$ | $12.00\text{ V}$ | `11.73 V` |
+| **Resistencia fija ($R_1$)** | $560\ \Omega$ | $560\ \Omega$ | `549 Ω` |
+| **Tensión LED a brillo máx. ($V_{f,\max}$)** | $2.00\text{ V}$ | $2.00\text{ V}$ | `2.10 V` |
+| **Tensión LED a brillo mín. ($V_{f,\min}$)** | $2.00\text{ V}$ | $1.78\text{ V}$ | `1.88 V` |
+| **Corriente máxima ($I_{\max}$)** | $17.86\text{ mA}$ | $17.8\text{ mA}$ | `16.82 mA` |
+| **Corriente mínima ($I_{\min}$)** | $0.95\text{ mA}$ | $0.97\text{ mA}$ | `0.91 mA` |
+
 </div>
+
+
+## 5. Conclusiones
+
+Con este primer proyecto hemos cerrado el ciclo completo de ingeniería con el que trabajaremos en **Boquetron**: plantear un circuito sobre el papel usando Kirchhoff y la Ley de Ohm, predecir su comportamiento real en **LTspice** y contrastarlo físicamente en el banco de pruebas.
+
+Más allá de ver brillar un LED amarillo, este montaje deja una lección fundamental sobre eficiencia energética. Si miramos los números de nuestro circuito a brillo máximo:
+* El LED aprovecha unos **$35.7\text{ mW}$** para producir luz.
+* La resistencia de seguridad $R_1$ disipa **$179\text{ mW}$** en forma de calor.
+
+En otras palabras, de los $12\text{ V}$ que entrega la fuente, solo $2\text{ V}$ llegan al LED y el resto se pierde en las resistencias: estamos trabajando con una eficiencia eléctrica de apenas el **$16.7\%$**. Para un LED indicador de $5\text{ mm}$ esto es irrelevante —unas décimas de vatio no preocupan a nadie—, pero si intentáramos regular así una tira LED de $50\text{ W}$ o un motor, necesitaríamos resistencias gigantescas y un disipador para no derretir la mesa del taller.
+
+El *dimming* resistivo es perfecto para entender los fundamentos, pero ineficiente cuando subimos de potencia. ¿Cómo se regula entonces la intensidad sin desperdiciar energía en calor? En lugar de frenar la corriente con una resistencia, se enciende y apaga la alimentación miles de veces por segundo: **modulación por ancho de pulso (PWM)** con un **MOSFET** trabajando en conmutación. Eso lo atacaremos en próximos niveles del blog.
