@@ -135,4 +135,8 @@ Antes de tocar la protoboard, validamos el comportamiento en todo el recorrido d
 * **Curva de corriente `I(D1)`:** Muestra una caída hiperbólica. Arranca en **$17.8\text{ mA}$** a $1\ \Omega$, cae por debajo de $4\text{ mA}$ antes de llegar a los $2\text{ k}\Omega$ y termina en **$0.97\text{ mA}$** a $10\text{ k}\Omega$. En la práctica, esto explica por qué el cambio de brillo se nota muy brusco en el primer cuarto de giro de un potenciómetro lineal y mucho más sutil en el resto del recorrido.
 * **Curva de tensión `V(v_led)`:** Al contrario que una resistencia, el LED es un componente no lineal. Aunque la corriente cae en un factor de casi $18\times$, su tensión directa apenas desciende de **$2.00\text{ V}$** a **$1.78\text{ V}$**.
 
+## 4. Prototipado en Laboratorio y Validación Real
+
+### Montaje en protoboard
+
 </div>
