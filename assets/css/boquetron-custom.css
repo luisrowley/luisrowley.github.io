@@ -813,6 +813,17 @@ html {
    margin: 0 auto;
 }
 
+.blog-post video {
+   display: block;
+   max-width: 100%;
+   height: auto;
+   margin: 1.35rem auto;
+   border-radius: 10px;
+   border: 1px solid #e3e6ea;
+   box-shadow: 0 2px 12px rgba(26, 26, 46, 0.08);
+   background: #000000;
+}
+
 @media (max-width: 575.98px) {
    .post-figure {
       margin: 1.35rem 0;

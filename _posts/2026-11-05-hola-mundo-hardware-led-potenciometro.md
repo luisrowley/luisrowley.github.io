@@ -26,10 +26,141 @@ Today, we tackle the "Hello World" of electronics: **adjusting the brightness of
 
 ## 1. Project Overview
 
+The most elementary circuit in electronics is **lighting up a yellow light-emitting diode (LED) with a battery or power supply**. In engineering, however, simply getting it to "turn on" is not enough; we need to control how much current flows through it to prevent its destruction and, in this project, vary that current in real time to control its brightness (analog dimming).
 
+The first critical design detail appears as soon as we lay out the circuit: a potentiometer can bring its resistance practically down to zero ohms. If that happens, we know from **Ohm's Law $I = \frac{V}{R}$** that the current would shoot toward infinity.
 
+Therefore, if we connect it alone in series with the LED and turn the shaft all the way down to its minimum stop, the uncontrolled surge in current would destroy both the LED semiconductor and the resistive track of the potentiometer. To prevent this, we always add a **fixed current-limiting safety resistor ($R_1$)** in series.
+
+### Components List
+
+Below are the components used in this circuit along with a few links where you can source them at a good price.
+
+| Reference | Component | Value / Specification | Circuit Function | Where to Buy |
+| :--- | :--- | :--- | :--- | :--- |
+| **Vcc** | DC Power Supply | $12\text{ V}$ | Circuit power source | [AliExpress](https://es.aliexpress.com/item/4000092785116.html), [Amazon](https://www.amazon.es/alimentaci%C3%B3n-ajustable-conmutada-precisi%C3%B3n-laboratorio/dp/B09C8MT4KM/ref=asc_df_B09C8MT4KM?th=1), or you can also use a standard 12V battery |
+| **D1** | Yellow LED ($5\text{ mm}$) | $V_f \approx 2.0\text{ V}$, $I_{\max} = 20\text{ mA}$ | Light-emitting load | [Farnell](https://es.farnell.com/multicomp-pro/mcl053yt/led-5-mm-16-amarillo/dp/1581147) |
+| **R1** | Fixed Resistor | $560\ \Omega$ ($1/4\text{ W}$ or $1/2\text{ W}$, E12 Series) | Absolute maximum current limit | [Farnell](https://es.farnell.com/multicomp-pro/mccfr0w4j0561a50/carbon-film-resistor-560-ohm-250mw/dp/1128043) or [AliExpress](https://es.aliexpress.com/item/1005008321246700.html) (it always comes in handy to keep an assortment kit) |
+| **RV1** | Linear Potentiometer | $10\text{ k}\Omega$ (B10K) | Variable intensity control (rheostat) | [HandsOnTec](https://handsontec.com/index.php/product/10k-single-turn-wh148-potentiometer/) or [AliExpress](https://es.aliexpress.com/item/4000092785116.html) selecting the "B10K" option |
+
+### Circuit Schematic
+
+![Hand-drawn schematic of the LED circuit with a rheostat](/assets/img/posts/01-led-potenciometro/esquematico.jpg)
+
+> **Note on the rheostat:** A potentiometer has three terminals (two fixed ends and the center wiper). To use it as a variable resistor in series, we only need two connections: one outer terminal and the center wiper. For further reference, you can consult the [Datasheet here](https://www.handsontec.com/dataspecs/passive/WH148%20Pot-meter.pdf) or an equivalent one [here](https://www.mouser.com/datasheet/3/140/1/RV16AF.pdf).
 
 ---
+
+## 2. Value Calculations
+
+We start from a supply voltage $V_{cc} = 12\text{ V}$ and a standard yellow LED whose nominal forward voltage drop is $V_f \approx 2.0\text{ V}$ at $20\text{ mA}$.
+
+### Voltage Across the Resistive Branch
+
+By Kirchhoff's Voltage Law (KVL), the voltage that $R_1$ and $RV_1$ must jointly absorb is:
+
+$$V_{R\_TOTAL} = V_{cc} - V_f = 12\text{ V} - 2.0\text{ V} = 10.0\text{ V}$$
+
+### Safety Resistor ($R_1$)
+
+To ensure that the current never exceeds the LED's nominal $20\text{ mA}$ ($0.02\text{ A}$) rating even with the potentiometer at its minimum stop:
+
+$$R_{1} = \frac{V_{R\_TOTAL}}{I_{\max}} = \frac{10.0\text{ V}}{0.02\text{ A}} = 500\ \Omega$$
+
+This occurs because at its minimum stop, the potentiometer's resistance is $0\ \Omega$ and the entire voltage drop falls across the safety resistor.
+
+We select the next higher commercial value from the E12 series: **$R_1 = 560\ \Omega$**
+
+### Maximum Current (when $RV_1 = 0\ \Omega$)
+
+With this resistor value, the theoretical maximum current is bounded to:
+
+$$I_{\max} = \frac{V_{R\_TOTAL}}{R_1} = \frac{10.0\text{ V}}{560\ \Omega} \approx 17.86\text{ mA}$$
+
+### Thermal Verification and Power Dissipation
+
+As mentioned earlier, in the worst-case scenario ($RV_1 = 0\ \Omega$), the entire $10\text{ V}$ drop falls across $R_1$:
+
+$$P_{R1} = I_{\max}^2 \cdot R_1 = (0.01786\text{ A})^2 \cdot 560\ \Omega \approx 0.179\text{ W}$$
+
+A standard $1/4\text{ W}$ ($0.25\text{ W}$) resistor can handle this power without burning out, but it operates at $71.6\%$ of its rated limit and will feel warm to the touch. Following standard design practice, a **$1/2\text{ W}$** resistor provides a much more comfortable thermal margin.
+
+### Minimum Current ($RV_1 = 10\text{ k}\Omega$)
+
+With the potentiometer turned all the way up, the total series resistance is $R_{\text{total}} = 560\ \Omega + 10\,000\ \Omega = 10\,560\ \Omega$:
+
+$$I_{\min} = \frac{V_{R\_TOTAL}}{R_{\text{total}}} = \frac{10.0\text{ V}}{10\,560\ \Omega} \approx 0.95\text{ mA}$$
+
+Below $1\text{ mA}$, the LED's light emission drops almost completely, achieving a useful dimming range.
+
+---
+
+## 3. LTspice Simulation
+
+Before touching the breadboard, we validate the behavior across the entire potentiometer travel using a DC operating point sweep (`.op`).
+
+> Current simulation I(D1)
+![LTspice simulation of current I(D1)](/assets/img/posts/01-led-potenciometro/LTSpice-sim-current-D1.png)
+
+> Voltage simulation V(v_led)
+![LTspice simulation of voltage V(v_led)](/assets/img/posts/01-led-potenciometro/LTSpice-sim-voltage.png)
+
+<a href="/assets/simulations/01-potenciometro-led/led-reostato.asc" download>Download LTspice simulation (.asc)</a>
+
+### Waveform Analysis
+
+* **Current curve `I(D1)`:** Exhibits a hyperbolic decay. It starts at **$17.8\text{ mA}$** at $1\ \Omega$, drops below $4\text{ mA}$ before reaching $2\text{ k}\Omega$, and finishes at **$0.97\text{ mA}$** at $10\text{ k}\Omega$. In practice, this explains why the brightness change feels very abrupt in the first quarter turn of a linear potentiometer and much more subtle across the remainder of its travel.
+* **Voltage curve `V(v_led)`:** Unlike a resistor, an LED is a non-linear component. Even though the current drops by a factor of nearly $18\times$, its forward voltage barely decreases from **$2.00\text{ V}$** to **$1.78\text{ V}$**.
+
+## 4. Lab Prototyping and Real-World Validation
+
+### Breadboard Assembly
+
+![Real physical assembly on the workbench](/assets/img/posts/01-led-potenciometro/montaje-componentes-protoboard.jpg)
+
+![Real physical assembly on the workbench 2](/assets/img/posts/01-led-potenciometro/montaje-componentes-protoboard-2.jpg)
+
+I have added photos of the circuit from two angles for greater clarity.
+
+During breadboard assembly, you may run into the classic issue with the potentiometer's flat pins, **so make sure they are firmly inserted and making solid electrical contact.**
+
+Another important check is **measuring the potentiometer's resistance with a multimeter before connecting DC power** to verify everything is working properly and there are no short circuits.
+
+### Video Demonstration
+
+Here we can see how turning the potentiometer shaft varies the luminous intensity of the LED. This brightness varies according to the `I(D1)` current curve.
+
+<video controls autoplay loop muted playsinline width="100%">
+  <source src="/assets/img/posts/01-led-potenciometro/operacion-potenciometro-led.mp4" type="video/mp4">
+  Your browser does not support HTML5 video.
+</video>
+
+> **Note on perceived brightness:** Turning the potentiometer confirms that **the LED's intensity does not vary linearly**. Just as anticipated by the hyperbolic current curve in LTspice ($I \propto 1/R$), brightness increases very slowly over most of the travel and ramps up much more steeply as it approaches the minimum-resistance end.
+
+### Results Comparison: Theory vs. Real Measurements
+
+To measure the actual current, the circuit was opened at the LED anode to connect the multimeter in series (DC mA range), while voltages were measured in parallel (DC V range).
+
+| Measured Quantity | Theoretical Calculation | LTspice Simulation | Real Measurements |
+| :--- | :---: | :---: | :---: |
+| **Supply voltage ($V_{cc}$)** | $12.00\text{ V}$ | $12.00\text{ V}$ | `11.73 V` |
+| **Fixed resistor ($R_1$)** | $560\ \Omega$ | $560\ \Omega$ | `549 Ω` |
+| **LED voltage at max brightness ($V_{f,\max}$)** | $2.00\text{ V}$ | $2.00\text{ V}$ | `2.10 V` |
+| **LED voltage at min brightness ($V_{f,\min}$)** | $2.00\text{ V}$ | $1.78\text{ V}$ | `1.88 V` |
+| **Maximum current ($I_{\max}$)** | $17.86\text{ mA}$ | $17.8\text{ mA}$ | `16.82 mA` |
+| **Minimum current ($I_{\min}$)** | $0.95\text{ mA}$ | $0.97\text{ mA}$ | `0.91 mA` |
+
+## 5. Conclusions
+
+With this first project, we have closed the full engineering loop we will follow at **Boquetron**: laying out a circuit on paper using Kirchhoff's Laws and Ohm's Law, predicting its real behavior in **LTspice**, and physically cross-checking it on the test bench.
+
+Beyond watching a yellow LED glow, this setup teaches a fundamental lesson about energy efficiency. If we look at our circuit's numbers at maximum brightness:
+* The LED uses roughly **$35.7\text{ mW}$** to produce light.
+* The safety resistor $R_1$ dissipates **$179\text{ mW}$** as heat.
+
+In other words, out of the $12\text{ V}$ delivered by the power supply, only $2\text{ V}$ reach the LED while the rest is lost across the resistors: we are operating at an electrical efficiency of barely **$16.7\%$**. For a $5\text{ mm}$ indicator LED this is irrelevant—a few tenths of a watt won't worry anyone—but if we tried to regulate a $50\text{ W}$ LED strip or a motor this way, we would need gigantic power resistors and a heatsink just to keep from melting the workbench.
+
+Resistive dimming is perfect for understanding the fundamentals, yet inefficient once we scale up in power. How do we regulate intensity without wasting energy as heat? Instead of throttling current with a resistor, we switch the power supply on and off thousands of times per second: **Pulse-Width Modulation (PWM)** driving a **MOSFET** in switching mode. We will tackle that in upcoming levels of the blog.
 
 </div>
 
@@ -173,9 +304,6 @@ Para medir la corriente real se abrió el circuito en el ánodo del LED intercal
 | **Corriente máxima ($I_{\max}$)** | $17.86\text{ mA}$ | $17.8\text{ mA}$ | `16.82 mA` |
 | **Corriente mínima ($I_{\min}$)** | $0.95\text{ mA}$ | $0.97\text{ mA}$ | `0.91 mA` |
 
-</div>
-
-
 ## 5. Conclusiones
 
 Con este primer proyecto hemos cerrado el ciclo completo de ingeniería con el que trabajaremos en **Boquetron**: plantear un circuito sobre el papel usando Kirchhoff y la Ley de Ohm, predecir su comportamiento real en **LTspice** y contrastarlo físicamente en el banco de pruebas.
@@ -187,3 +315,5 @@ Más allá de ver brillar un LED amarillo, este montaje deja una lección fundam
 En otras palabras, de los $12\text{ V}$ que entrega la fuente, solo $2\text{ V}$ llegan al LED y el resto se pierde en las resistencias: estamos trabajando con una eficiencia eléctrica de apenas el **$16.7\%$**. Para un LED indicador de $5\text{ mm}$ esto es irrelevante —unas décimas de vatio no preocupan a nadie—, pero si intentáramos regular así una tira LED de $50\text{ W}$ o un motor, necesitaríamos resistencias gigantescas y un disipador para no derretir la mesa del taller.
 
 El *dimming* resistivo es perfecto para entender los fundamentos, pero ineficiente cuando subimos de potencia. ¿Cómo se regula entonces la intensidad sin desperdiciar energía en calor? En lugar de frenar la corriente con una resistencia, se enciende y apaga la alimentación miles de veces por segundo: **modulación por ancho de pulso (PWM)** con un **MOSFET** trabajando en conmutación. Eso lo atacaremos en próximos niveles del blog.
+
+</div>
