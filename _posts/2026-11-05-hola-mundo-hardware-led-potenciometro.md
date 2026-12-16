@@ -166,7 +166,7 @@ Resistive dimming is perfect for understanding the fundamentals, yet inefficient
 
 <div class="lang-es" markdown="1">
 
-Bienvenidos a **Boquetron**. Esta es la primera entrada que inaugura no solo un blog, sino una metodología. Antes de aplicar una sola gota de estaño o de quemar cualquier transistor, aquí seguimos una rigurosa disciplina de ingeniería:
+Bienvenidos a **Boquetron**. Esta es la primera entrada que inaugura no solo un blog, sino una metodología. Antes de aplicar una sola gota de estaño o de quemar cualquier transistor, aquí seguimos una metodología bien definida:
 
 1.  **Diseño del circuito:** Definimos el objetivo y establecemos el esquemático con sus cálculos.
 
@@ -174,13 +174,13 @@ Bienvenidos a **Boquetron**. Esta es la primera entrada que inaugura no solo un 
 
 3.  **Prototipo Físico y Validación:** Lo montamos en el banco de trabajo y lo medimos con osciloscopios y multímetros.
 
-Hoy abordamos el «Hola Mundo» de la electrónica: **ajustar el brillo de un LED utilizando un reóstato (resistencia variable).** Parece trivial, pero dentro de esta sencillez reside la esencia de la ingeniería eléctrica: proteger los componentes y comprender las leyes fundamentales.
+Hoy abordamos el «Hola Mundo» de la electrónica: **ajustar el brillo de un LED utilizando un reóstato (resistencia variable).** Parece trivial, pero dentro de esta sencillez reside la esencia de los procesos de ingeniería: proteger los componentes y comprender las leyes fundamentales.
 
 ---
 
 ## 1. Presentación del Proyecto
 
-El circuito más elemental de la electrónica es **encender un diodo emisor de luz amarillo (LED) con una pila o fuente de alimentación**. Sin embargo, en la ingeniería no nos basta con que "encienda"; necesitamos controlar cuánta corriente circula por él para evitar su destrucción y, en este proyecto, variar esa corriente en tiempo real para controlar su brillo (dimming analógico).
+El circuito más elemental de la electrónica es **encender un diodo emisor de luz amarillo (LED) con una pila o fuente de alimentación**. Sin embargo, en este blog no nos basta con que "encienda"; necesitamos controlar cuánta corriente circula por él para evitar su destrucción y, en este proyecto, variar esa corriente en tiempo real para controlar su brillo (dimming analógico).
 
 El primer detalle crítico de diseño aparece nada más plantear el circuito: un potenciómetro puede llevar su resistencia prácticamente a cero ohmnios. Si esto pasa, sabemos que por la **Ley de Ohm $I = \frac{V}{R} $** de forma que la corriente se volvería infinita. 
 
@@ -306,14 +306,14 @@ Para medir la corriente real se abrió el circuito en el ánodo del LED intercal
 
 ## 5. Conclusiones
 
-Con este primer proyecto hemos cerrado el ciclo completo de ingeniería con el que trabajaremos en **Boquetron**: plantear un circuito sobre el papel usando Kirchhoff y la Ley de Ohm, predecir su comportamiento real en **LTspice** y contrastarlo físicamente en el banco de pruebas.
+Con este primer proyecto hemos cerrado el ciclo completo con el que trabajaremos en **Boquetron**: plantear un circuito sobre el papel usando Kirchhoff y la Ley de Ohm, predecir su comportamiento real en **LTspice** y contrastarlo físicamente en el banco de pruebas.
 
 Más allá de ver brillar un LED amarillo, este montaje deja una lección fundamental sobre eficiencia energética. Si miramos los números de nuestro circuito a brillo máximo:
 * El LED aprovecha unos **$35.7\text{ mW}$** para producir luz.
 * La resistencia de seguridad $R_1$ disipa **$179\text{ mW}$** en forma de calor.
 
-En otras palabras, de los $12\text{ V}$ que entrega la fuente, solo $2\text{ V}$ llegan al LED y el resto se pierde en las resistencias: estamos trabajando con una eficiencia eléctrica de apenas el **$16.7\%$**. Para un LED indicador de $5\text{ mm}$ esto es irrelevante —unas décimas de vatio no preocupan a nadie—, pero si intentáramos regular así una tira LED de $50\text{ W}$ o un motor, necesitaríamos resistencias gigantescas y un disipador para no derretir la mesa del taller.
+En otras palabras, de los $12\text{ V}$ que entrega la fuente, solo $2\text{ V}$ llegan al LED y el resto se pierde en las resistencias: estamos trabajando con una eficiencia eléctrica de apenas el **$16.7\%$**. Para un LED indicador de $5\text{ mm}$ esto es irrelevante —unas décimas de vatio no preocupan a nadie—, pero si intentáramos regular así una tira LED de $50\text{ W}$ o un motor, necesitaríamos resistencias gigantescas y un disipador para no quemar la mesa del taller.
 
-El *dimming* resistivo es perfecto para entender los fundamentos, pero ineficiente cuando subimos de potencia. ¿Cómo se regula entonces la intensidad sin desperdiciar energía en calor? En lugar de frenar la corriente con una resistencia, se enciende y apaga la alimentación miles de veces por segundo: **modulación por ancho de pulso (PWM)** con un **MOSFET** trabajando en conmutación. Eso lo atacaremos en próximos niveles del blog.
+El *dimming* resistivo es perfecto para entender los fundamentos, pero ineficiente cuando subimos de potencia. ¿Cómo se regula entonces la intensidad sin desperdiciar energía en calor? En lugar de frenar la corriente con una resistencia, se enciende y apaga la alimentación miles de veces por segundo: **modulación por ancho de pulso (PWM)** con un **MOSFET** trabajando en conmutación. Eso lo atacaremos en próximas entradas del blog.
 
 </div>
